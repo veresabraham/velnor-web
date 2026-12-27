@@ -102,14 +102,17 @@ function stone(bag, mat, x0, x1, y0, y1, z0, z1, crop, f0, f1) {
     const ty = (p.getY(i) - y0) / (y1 - y0);
     let tu;
     if (nx > 0.5) tu = (p.getZ(i) - z0) / BLK_L;                                  // oldallap: a kő 20 cm-es vége
-    else if (ny > 0.5) { tu = (p.getX(i) - x0) / (x1 - x0); uv.setXY(i, U(f0 + tu * (f1 - f0)), V(0.5)); continue; }
+    else if (ny > 0.5) {                                                            // alsó és felső lap: itt is látszanak a fugák
+      tu = (p.getX(i) - x0) / (x1 - x0);
+      uv.setXY(i, U(f0 + tu * (f1 - f0)), V((p.getZ(i) - z0) / BLK_H)); continue;
+    }
     else tu = f0 + ((p.getX(i) - x0) / (x1 - x0)) * (f1 - f0);
     uv.setXY(i, U(tu), V(ty));
   }
   bag.add(mat, g);
 }
-function stonePillar(bag, mat, x, courses, pw, pd, seed) {
-  for (let c = 0; c < courses; c++)
+function stonePillar(bag, mat, x, from, courses, pw, pd, seed) {
+  for (let c = from; c < courses; c++)
     stone(bag, mat, x - pw / 2, x + pw / 2, c * BLK_H, (c + 1) * BLK_H, -pd / 2, pd / 2, CROPS[hash(seed, c) % CROPS.length], 0, 1);
 }
 function stoneWall(bag, mat, a, b, courses, d, seed) {
@@ -139,10 +142,13 @@ export function build(o) {
   const hb = o.base ? (stone ? (H >= 1.4 ? 0.6 : 0.4) : 0.3) : 0;
   const bm = stone ? pm : M.beton;
 
+  // modern kő lábazat: a valódi kerítéshez hasonlóan végigfut a pillérek alatt is, kötésben rakva,
+  // így a fugák nem a pillér szélénél jönnek ki; a pillérek a lábazat tetejétől indulnak
+  if (o.pillar === 'mko' && o.base) stoneWall(bag, pm, -L / 2, L / 2, Math.round(hb / BLK_H), pd, 101);
   // pillars
   xs.forEach((x, i) => {
     if (o.pillar === 'mko') {
-      stonePillar(bag, pm, x, Math.round(H / BLK_H), pw, pd, i + 1);
+      stonePillar(bag, pm, x, o.base ? Math.round(hb / BLK_H) : 0, Math.round(H / BLK_H), pw, pd, i + 1);
       box(bag, M.cap, pw + 0.08, 0.05, pd + 0.08, x, H + 0.025, 0);
     } else if (stone) {
       box(bag, pm, pw, H, pd, x, H / 2, 0, pUV);
@@ -156,8 +162,7 @@ export function build(o) {
   for (let i = 0; i < n; i++) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
-      if (o.pillar === 'mko') stoneWall(bag, pm, a, b, Math.round(hb / BLK_H), pd, i + 101);
-      else box(bag, bm, w, hb, stone ? pd : 0.2, cx, hb / 2, 0, stone ? pUV : null);
+      if (o.pillar !== 'mko') box(bag, bm, w, hb, stone ? pd : 0.2, cx, hb / 2, 0, stone ? pUV : null);
       if (stone) box(bag, M.cap, w, 0.05, pd + 0.08, cx, hb + 0.025, 0);   // a lábazat fedlapja 4 cm-t lóg ki, mint a valóságban
     }
     const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
