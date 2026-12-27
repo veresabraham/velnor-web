@@ -23,16 +23,11 @@ const ready = Promise.all([
 const stoneCache = {};
 const stoneTex = (k) => (stoneCache[k] ||= tex('tex/modern_' + k + '.jpg'));
 
-// fedlap: a kő színének világosabb, sima változata (mint a valódi képen)
-const CAP_HEX = { barna: 0xb7a58d, mokka: 0x7d6a5a, beige: 0xcfbfa3, agyagszurke: 0xa29f99, jegszurke: 0xc6c9c9, tortfeher: 0xe0dbd0 };
-
 const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
 function materials(o) {
   return {
     antr: std({ name: 'Antracit acél', color: 0x2b2e31, roughness: 0.45, metalness: 0.35 }),
-    cap: o.pillar === 'mko'
-      ? std({ name: 'Fedlap kő', color: CAP_HEX[o.stone] || 0xb8a990, roughness: 0.85 })
-      : std({ name: 'Fedlap antracit', color: 0x34373b, roughness: 0.55, metalness: 0.2 }),
+    cap: std({ name: 'Fedlap antracit', color: 0x34373b, roughness: 0.55, metalness: 0.2 }),
     mko: std({ name: 'Modern kő', map: o.stoneTex, color: o.stoneTex ? 0xffffff : 0x9e8a74, roughness: 0.85 }),
     zsalu: std({ name: 'Színezett zsalukő', map: TEX.zsalu, color: TEX.zsalu ? 0xffffff : 0xe4e0d8, roughness: 0.9 }),
     beton: std({ name: 'Beton lábazat', color: 0x8d8b86, roughness: 0.9 }),
