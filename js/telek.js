@@ -79,9 +79,50 @@ function trapezSheet(bag, mat, x0, x1, y0, y1, z) {
   g.setIndex(idx); g.computeVertexNormals(); bag.add(mat, g);
 }
 
+
+// ---- modern kő: valódi, egész kövekből rakott pillér és lábazat ----
+// Egy kő 40 cm hosszú, 20 cm magas, 20 cm mély; a 40 cm-es pillér és lábazat mélységben két kőből áll. A színes textúra (0,8 × 0,8 m) 4 sorban 2-2 követ mutat;
+// ezekből a teljes kövekből választunk egyet-egyet minden kőhöz, hogy ne ismétlődjön.
+const BLK_L = 0.4, BLK_H = 0.2;
+const CROPS = [[0, 0], [512, 0], [256, 256], [0, 512], [512, 512], [256, 768]];   // bal felső sarok px-ben, 512 × 256 px-es kő
+const hash = (a, b) => { let h = (a * 73856093) ^ (b * 19349663); h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0); };
+function stone(bag, mat, x0, x1, y0, y1, z0, z1, crop, f0, f1) {
+  // f0..f1: a kő hosszának melyik része látszik elöl (vágott kőnél kevesebb)
+  const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
+  g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  const [cx, cy] = crop, p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
+  const U = (t) => (cx + t * 512) / 1024, V = (t) => 1 - (cy + 256 - t * 256) / 1024;
+  for (let i = 0; i < p.count; i++) {
+    const nx = Math.abs(n.getX(i)), ny = Math.abs(n.getY(i));
+    const ty = (p.getY(i) - y0) / (y1 - y0);
+    let tu;
+    if (nx > 0.5) tu = (p.getZ(i) - z0) / BLK_L;                                  // oldallap: a kő 20 cm-es vége
+    else if (ny > 0.5) { tu = (p.getX(i) - x0) / (x1 - x0); uv.setXY(i, U(f0 + tu * (f1 - f0)), V(0.5)); continue; }
+    else tu = f0 + ((p.getX(i) - x0) / (x1 - x0)) * (f1 - f0);
+    uv.setXY(i, U(tu), V(ty));
+  }
+  bag.add(mat, g);
+}
+function stonePillar(bag, mat, x, courses, pw, seed) {
+  for (let c = 0; c < courses; c++) for (let r = 0; r < 2; r++)                  // elöl és hátul egy-egy kő
+    stone(bag, mat, x - pw / 2, x + pw / 2, c * BLK_H, (c + 1) * BLK_H, r ? 0 : -pw / 2, r ? pw / 2 : 0, CROPS[hash(seed + r * 7, c) % CROPS.length], 0, 1);
+}
+function stoneWall(bag, mat, a, b, courses, d, seed) {
+  for (let c = 0; c < courses; c++) for (let r = 0; r < 2; r++) {
+    let x = a - (c % 2 ? BLK_L / 2 : 0), k = 0;                                    // kötésben rakva: minden második sor fél kővel eltolva
+    while (x < b - 1e-6) {
+      const s0 = Math.max(x, a), s1 = Math.min(x + BLK_L, b);
+      if (s1 - s0 > 0.005) stone(bag, mat, s0, s1, c * BLK_H, (c + 1) * BLK_H, r ? 0 : -d / 2, r ? d / 2 : 0, CROPS[hash(seed * 31 + c + r * 977, k) % CROPS.length], (s0 - x) / BLK_L, (s1 - x) / BLK_L);
+      x += BLK_L; k++;
+    }
+  }
+}
+
 export function build(o) {
   const M = materials(o), bag = Bag();
-  const L = o.length, H = o.height;
+  const L = o.length;
+  // modern kőnél a magasság egész kövekből jön ki (20 cm-es sorok); a fedlap ezen felül van
+  const H = o.pillar === 'mko' ? Math.max(4, Math.round(o.height / BLK_H)) * BLK_H : o.height;
   const stone = o.pillar !== 'acel';
   const pw = stone ? 0.4 : 0.08;
   const pm = o.pillar === 'mko' ? M.mko : o.pillar === 'zsalu' ? M.zsalu : M.antr;
@@ -93,10 +134,13 @@ export function build(o) {
   const bm = stone ? pm : M.beton;
 
   // pillars
-  xs.forEach((x) => {
-    if (stone) {
-      box(bag, pm, pw, H + 0.05, pw, x, (H + 0.05) / 2, 0, pUV);
-      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.075, 0);
+  xs.forEach((x, i) => {
+    if (o.pillar === 'mko') {
+      stonePillar(bag, pm, x, Math.round(H / BLK_H), pw, i + 1);
+      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.025, 0);
+    } else if (stone) {
+      box(bag, pm, pw, H, pw, x, H / 2, 0, pUV);
+      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.025, 0);
     } else {
       box(bag, M.antr, pw, H, pw, x, H / 2, 0);
       box(bag, M.antr, pw + 0.02, 0.01, pw + 0.02, x, H + 0.005, 0);
@@ -106,7 +150,8 @@ export function build(o) {
   for (let i = 0; i < n; i++) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
-      box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
+      if (o.pillar === 'mko') stoneWall(bag, pm, a, b, Math.round(hb / BLK_H), pw, i + 101);
+      else box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
       if (stone) box(bag, M.cap, w, 0.05, pw + 0.08, cx, hb + 0.025, 0);   // a lábazat fedlapja 4 cm-t lóg ki, mint a valóságban
     }
     const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
@@ -153,7 +198,7 @@ export function build(o) {
     const g = mergeGeometries(gs.map((x) => x.index ? x.toNonIndexed() : x), false);
     const mesh = new THREE.Mesh(g, mat); mesh.name = mat.name; scene.add(mesh);
   }
-  return { scene, n, s, pillars: n + 1, bayW: s - pw };
+  return { scene, n, s, pillars: n + 1, bayW: s - pw, H, courses: Math.round(H / BLK_H), baseCourses: Math.round(hb / BLK_H) };
 }
 
 let lastUrl = null, seq = 0;
@@ -179,7 +224,7 @@ async function update() {
   mv.cameraOrbit = `-32deg 76deg ${(near * 1.25 + 2).toFixed(1)}m`;
   mv.maxCameraOrbit = `auto auto ${(o.length * 1.6 + 4).toFixed(0)}m`;
   const fmt = (v) => v.toLocaleString('hu-HU', { maximumFractionDigits: 2 });
-  info.textContent = `${fmt(o.length)} m hosszú, ${fmt(o.height)} m magas kerítés: ${r.pillars} ${o.pillar === 'acel' ? 'oszlop' : 'pillér'}, ${r.n} mező, egy mező kb. ${fmt(r.bayW)} m.`;
+  info.textContent = (o.pillar === 'mko' && Math.abs(r.H - o.height) > 0.001 ? `Modern kőnél 20 cm-es kősorok vannak, ezért ${fmt(r.H)} m magassággal számoltunk. ` : '') + `${fmt(o.length)} m hosszú, ${fmt(r.H)} m magas kerítés: ${r.pillars} ${o.pillar === 'acel' ? 'oszlop' : 'pillér'}, ${r.n} mező, egy mező kb. ${fmt(r.bayW)} m.` + (o.pillar === 'mko' ? ` Pillérenként ${r.courses} kő${o.base ? `, a lábazat ${r.baseCourses} sor` : ''}, felül fedlap.` : '');
   const q = new URLSearchParams({ front: form.querySelector('[name=front] option:checked').textContent, hossz: String(o.length), magassag: String(o.height) });
   $('#arask').href = 'ajanlatkeres.html?' + q.toString();
 }
