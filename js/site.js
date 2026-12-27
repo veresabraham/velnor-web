@@ -95,7 +95,7 @@
         const sc = 1 + 1.05 * smooth(local);
         s.frames[i - 1].style.transform = 'scale(' + sc.toFixed(4) + ')';
         im.style.transform = 'scale(' + (sc / 2.05).toFixed(4) + ')';
-        im.style.opacity = reduce ? (local > 0.5 ? 1 : 0) : smooth(clamp((local - 0.7) / 0.3)).toFixed(3);
+        im.style.opacity = local >= 0.72 ? 1 : 0;   // éles váltás, nincs két kép egymáson (homályos átúszás)
         continue;
       }
       const t = clamp((local - 0.25) / 0.75);

@@ -96,7 +96,7 @@ export function build(o) {
   xs.forEach((x) => {
     if (stone) {
       box(bag, pm, pw, H + 0.05, pw, x, (H + 0.05) / 2, 0, pUV);
-      box(bag, M.cap, pw + 0.06, 0.05, pw + 0.06, x, H + 0.075, 0);
+      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.075, 0);
     } else {
       box(bag, M.antr, pw, H, pw, x, H / 2, 0);
       box(bag, M.antr, pw + 0.02, 0.01, pw + 0.02, x, H + 0.005, 0);
@@ -107,7 +107,7 @@ export function build(o) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
       box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
-      if (stone) box(bag, M.cap, w, 0.05, pw, cx, hb + 0.025, 0);   // a lábazat fedlapja sem lóg ki: egy sík
+      if (stone) box(bag, M.cap, w, 0.05, pw + 0.08, cx, hb + 0.025, 0);   // a lábazat fedlapja 4 cm-t lóg ki, mint a valóságban
     }
     const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
     const rail = (yy) => box(bag, M.antr, w, 0.04, 0.04, cx, yy, 0);
