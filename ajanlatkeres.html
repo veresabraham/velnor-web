@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajánlatkérés – Velnor</title>
+<meta name="claude:search" content="A Velnor kerítésépítő vállalkozás többoldalas, sötét tónusú weboldala. Görgetésre felépülő kerítés és kinyíló kapu képsorozattal, öt kerítéscsomag, előtte–utána csúszka, 3D bemutatóterem és lépésenkénti ajánlatkérő űrlap. Landing page, céges bemutatkozó oldal.">
+<meta name="description" content="Kérj ajánlatot Velnor kerítésre vagy kapura pár kérdésben.">
+<meta name="theme-color" content="#141619">
+<meta property="og:title" content="Ajánlatkérés – Velnor">
+<meta property="og:description" content="Kérj ajánlatot Velnor kerítésre vagy kapura pár kérdésben.">
+<meta property="og:image" content="img/h8.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="top always">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Velnor – kezdőlap"><img src="img/logo-light.png" alt="Velnor" width="155" height="36"></a>
+    <nav class="menu" aria-label="Fő menü"><a href="keritesek.html">Kerítések</a><a href="kapuk.html">Kapuk</a><a href="referenciak.html">Referenciák</a><a href="showroom.html">3D bemutatóterem</a><a href="kapcsolat.html">Kapcsolat</a></nav>
+    <div class="top-cta">
+      <a class="btn solid" href="ajanlatkeres.html">Ajánlatot kérek</a>
+      <button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><b class="bl">Menü</b><i><span></span><span></span><span></span></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <nav class="dlinks" aria-label="Menü"><a class="big" href="index.html">Kezdőlap</a><a class="big" href="keritesek.html">Kerítések</a><a class="big" href="kapuk.html">Kapuk</a><a class="big" href="referenciak.html">Referenciák</a><a class="big" href="showroom.html">3D bemutatóterem</a><a class="big" href="kapcsolat.html">Kapcsolat</a></nav>
+  <a class="btn solid dcta" href="ajanlatkeres.html">Ajánlatot kérek</a>
+  <div class="contact"><span>Hívj minket</span><a href="tel:+36708025949" data-phone="text">+36 70 802 5949</a><a href="mailto:info@velnor.hu" data-mail="text">info@velnor.hu</a></div>
+</div>
+<main id="main">
+
+<section class="phero" style="padding-bottom:36px">
+  <div class="wrap">
+    <h1>Pár kérdés,<br><span>és jövünk.</span></h1>
+    <p class="lead">Két perc az egész. Amit nem tudsz, ugord át – a helyszíni felmérésen úgyis mindent pontosan lemérünk.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap wgrid">
+    <div>
+      <div class="wtop"><div class="wno"><b>01 / 05</b><span></span></div><div class="wprog"><i></i></div></div>
+      <form id="wizard" class="card" novalidate>
+        <div id="preNote" hidden></div>
+        <fieldset class="wstep" data-title="Igény" data-need="igeny" data-auto>
+          <legend class="sr">Miben segíthetünk?</legend><h2>Miben segíthetünk?</h2>
+          <div class="ocs"><label class="oc"><input type="radio" name="igeny" value="Új kerítés"><span class="t">Új kerítés</span><span class=s>Kapu nélkül vagy meglévő kapuval</span></label><label class="oc"><input type="radio" name="igeny" value="Kerítés és kapu"><span class="t">Kerítés és kapu</span><span class=s>A teljes utcafront egyben</span></label><label class="oc"><input type="radio" name="igeny" value="Csak kapu"><span class="t">Csak kapu</span><span class=s>Tolókapu, nyílókapu vagy kiskapu</span></label><label class="oc"><input type="radio" name="igeny" value="Kitöltés meglévő kerítésbe"><span class="t">Csak kitöltés</span><span class=s>Áll a pillér és a lábazat, csak a betét hiányzik (lézervágott, WPC, trapéz…)</span></label><label class="oc"><input type="radio" name="igeny" value="Felújítás, javítás"><span class="t">Felújítás, javítás</span><span class=s>Meglévő kerítés rendbetétele</span></label></div>
+        </fieldset>
+        <fieldset class="wstep" data-title="Stílus" data-auto hidden>
+          <legend class="sr">Milyen kerítést szeretnél?</legend><h2>Milyen kerítést szeretnél?</h2>
+          <p class="muted" style="margin:-6px 0 18px">A csomagok csak ajánlások. Egyedi elképzelést is szívesen megvalósítunk.</p>
+          <div class="ocs pics"><label class="oc pic"><input type="radio" name="csomag" value="Velnor Classic"><img src="img/v-classic.jpg" alt="" loading="lazy"><span class="t">Classic</span><span class=s>Fém kerítésléc</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Plus"><img src="img/v-plus.jpg" alt="" loading="lazy"><span class="t">Plus</span><span class=s>Függőleges WPC + trapézlemez</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Prémium"><img src="img/v-premium.jpg" alt="" loading="lazy"><span class="t">Prémium</span><span class=s>Színezett zsalukő + vízszintes WPC</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Exclusive"><img src="img/v-exclusive.jpg" alt="" loading="lazy"><span class="t">Exclusive</span><span class=s>Modern kő + lézervágott</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Variant"><span class="ph" aria-hidden="true"></span><span class="t">Variant</span><span class=s>Összerakod a 3D bemutatóteremben</span></label><label class="oc pic"><input type="radio" name="csomag" value="Egyedi elképzelés"><span class="ph" aria-hidden="true"></span><span class="t">Egyedi elképzelés</span><span class=s>Leírással, képpel</span></label><label class="oc pic"><input type="radio" name="csomag" value="Még nem tudom"><span class="ph" aria-hidden="true"></span><span class="t">Még nem tudom</span><span class=s>Segítünk választani</span></label></div>
+          <div class="frontpick"><p><b>Csak frontot kérnél, vagy kitöltést a meglévő kerítésbe?</b> Válaszd ki az anyagát:</p><div class="chips" role="group" aria-label="Front anyaga"><button class="chip" type="button" data-front="Fém kerítésléc" aria-pressed="false">Fém kerítésléc</button><button class="chip" type="button" data-front="Függőleges WPC" aria-pressed="false">Függőleges WPC</button><button class="chip" type="button" data-front="Vízszintes WPC" aria-pressed="false">Vízszintes WPC</button><button class="chip" type="button" data-front="Lézervágott betét" aria-pressed="false">Lézervágott betét</button><button class="chip" type="button" data-front="Trapézlemez" aria-pressed="false">Trapézlemez</button><button class="chip" type="button" data-front="3D panel" aria-pressed="false">3D panel</button><button class="chip" type="button" data-front="Egyéb" aria-pressed="false">Egyéb</button></div></div>
+          <div id="konfig" class="konfig" hidden><b>A 3D bemutatóteremben összeállított kerítés</b><p></p><input type="hidden" name="konfig"></div>
+          <div id="variantBox" class="konfig" hidden><b>Rakd össze a 3D bemutatóteremben</b><p>Válaszd ki a pillért, a frontot, a határolót és a színt. Utána egy gombbal visszahoz ide, és a választásod bekerül az ajánlatkérésbe.</p><a class="btn solid" href="showroom.html?csomag=Velnor%20Variant">Összerakom a 3D bemutatóteremben</a></div>
+          <div id="egyediBox" class="konfig" hidden><b>Mesélj az elképzelésedről</b>
+            <label class="fld" style="margin-top:12px">Leírás<textarea name="elkepzeles" rows="4" placeholder="Pl. körbe végig WPC, zártszelvény oszlopokkal, antracit színben…"></textarea></label>
+            <label class="fld" style="margin-top:12px">Kép az elképzelésről <span class="opt">(nem kötelező, pl. Instagramról mentett kép; legfeljebb 4)</span><input name="minta" type="file" accept="image/*" multiple></label></div>
+          <input type="hidden" name="elem">
+        </fieldset>
+        <fieldset class="wstep" data-title="Méretek" hidden>
+          <legend class="sr">Méretek</legend><h2>Nagyjából mekkora?</h2>
+          <div class="fgrid">
+            <div class="fld"><span>Kerítés hossza <span class="opt">(folyóméter, ha tudod)</span></span>
+              <div class="lenrow"><input type="range" name="hossz_r" min="5" max="120" step="1" value="30" aria-label="Kerítés hossza csúszkával"><input name="hossz" type="number" inputmode="decimal" min="1" max="2000" step="0.5" placeholder="pl. 30" aria-label="Kerítés hossza méterben"><span>fm</span></div></div>
+            <div class="fld"><span>Magasság</span><div class="seg"><label><input type="radio" name="magassag" value="Kb. 1,2 m"><span>Kb. 1,2 m</span></label><label><input type="radio" name="magassag" value="Kb. 1,6 m"><span>Kb. 1,6 m</span></label><label><input type="radio" name="magassag" value="Kb. 2 m"><span>Kb. 2 m</span></label><label><input type="radio" name="magassag" value="Még nem tudom"><span>Még nem tudom</span></label></div></div>
+            <div class="fld"><span>Kapu <span class="opt">(többet is jelölhetsz)</span></span><div class="seg"><label><input type="checkbox" name="kapu" value="Tolókapu"><span>Tolókapu</span></label><label><input type="checkbox" name="kapu" value="Nyílókapu"><span>Nyílókapu</span></label><label><input type="checkbox" name="kapu" value="Kiskapu"><span>Kiskapu</span></label><label><input type="checkbox" name="kapu" value="Motoros nyitás"><span>Motoros nyitás</span></label></div></div>
+            <div class="fld"><span>Van régi kerítés, amit el kell bontani?</span><div class="seg"><label><input type="radio" name="bontas" value="Igen"><span>Igen</span></label><label><input type="radio" name="bontas" value="Nem"><span>Nem</span></label><label><input type="radio" name="bontas" value="Nem tudom"><span>Nem tudom</span></label></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="wstep" data-title="Helyszín" data-need="hely" hidden>
+          <legend class="sr">Hol lesz a kerítés?</legend><h2>Hol lesz a kerítés?</h2>
+          <div class="fgrid">
+            <div class="f2"><label class="fld">Irányítószám<input name="irsz" inputmode="numeric" maxlength="4" autocomplete="postal-code"></label><label class="fld">Település<input name="telepules" autocomplete="address-level2" required></label></div>
+            <label class="fld">Utca, házszám <span class="opt">(nem kötelező)</span><input name="utca" autocomplete="address-line1"></label>
+            <div class="fld"><span>Mikorra szeretnéd?</span><div class="seg"><label><input type="radio" name="mikor" value="Minél előbb"><span>Minél előbb</span></label><label><input type="radio" name="mikor" value="1–3 hónapon belül"><span>1–3 hónapon belül</span></label><label><input type="radio" name="mikor" value="3–6 hónapon belül"><span>3–6 hónapon belül</span></label><label><input type="radio" name="mikor" value="Csak tájékozódom"><span>Csak tájékozódom</span></label></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="wstep" data-title="Elérhetőség" data-need="kapcsolat" hidden>
+          <legend class="sr">Kinek küldhetjük az ajánlatot?</legend><h2>Kinek küldhetjük az ajánlatot?</h2>
+          <div class="fgrid">
+            <div class="f2"><label class="fld">Név<input name="nev" autocomplete="name" required></label><label class="fld">Telefonszám<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required></label></div>
+            <label class="fld">E-mail <span class="opt">(nem kötelező)</span><input name="email" type="email" autocomplete="email"></label>
+            <div class="fld"><span>Mikor hívhatunk?</span><div class="seg"><label><input type="radio" name="hivhato" value="Délelőtt"><span>Délelőtt</span></label><label><input type="radio" name="hivhato" value="Délután"><span>Délután</span></label><label><input type="radio" name="hivhato" value="Bármikor"><span>Bármikor</span></label></div></div>
+            <label class="fld">Megjegyzés <span class="opt">(nem kötelező)</span><textarea name="megjegyzes" rows="3" placeholder="Pl. lejtős telek, a szomszéd felőli oldal is kell, a kapu legyen motoros…"></textarea></label>
+            <label class="fld">Fotó a házról vagy a telekről <span class="opt">(nem kötelező, legfeljebb 4)</span><input name="fotok" type="file" accept="image/*" multiple></label>
+            <label class="hp" aria-hidden="true">Weboldal<input name="web" tabindex="-1" autocomplete="off"></label>
+            <label class="consent"><input type="checkbox" name="adatkezeles" required> <span>Elfogadom az <a href="adatkezeles.html" target="_blank">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy az ajánlattal kapcsolatban megkeressetek.</span></label>
+          </div>
+        </fieldset>
+        <p class="ferr" role="alert" hidden></p>
+        <div class="wnav"><button class="btn" type="button" data-back hidden>Vissza</button><span></span><button class="btn solid" type="button" data-next>Tovább </button><button class="btn solid" type="submit" data-submit hidden>Ajánlatot kérek </button></div>
+      </form>
+      <div class="card ok" id="wizDone" hidden></div>
+    </div>
+    <aside class="wside" aria-label="Az eddigi válaszaid">
+      <div class="card" id="wsum"><div class="wpic"><img src="img/c00.jpg" alt=""><img class="b" src="img/c00.jpg" alt=""></div><p class="sumh">Az ajánlatkérésed</p><dl></dl></div>
+      <div class="wcontact"><p>Inkább beszélnél?</p><a href="tel:+36708025949" data-phone="text">+36 70 802 5949</a><a href="mailto:info@velnor.hu" data-mail="text">info@velnor.hu</a><p class="muted" style="margin-top:14px;font-size:14px">Vác és környéke, valamint az ország egész területe. A helyszíni felmérés díját megrendelés esetén jóváírjuk.</p></div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="img/logo-light.png" alt="Velnor" width="129" height="30"><p style="margin:0;max-width:34ch">Modern kerítés, kapu és beléptetés – tervezéstől az átadásig, egy kézben.</p><div class="soc"><a href="#" data-soc="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a><a href="#" data-soc="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a href="#" data-soc="tiktok" aria-label="Tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.1v5.6c0 3.6-2.6 5.9-5.8 5.9-3.4 0-5.6-2.7-5.2-5.9.4-2.8 2.8-4.7 5.9-4.4v3.1c-.5-.1-1-.1-1.4 0-1.1.3-1.8 1.2-1.7 2.3.2 1.2 1.2 2 2.4 1.8 1.2-.1 1.9-1.1 1.9-2.4V3h3.9z"/></svg></a><a href="#" data-soc="youtube" aria-label="Youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></div></div>
+      <div><h2 class="fh">Oldalak</h2><ul><li><a href="keritesek.html">Kerítések</a></li><li><a href="kapuk.html">Kapuk</a></li><li><a href="referenciak.html">Referenciák</a></li><li><a href="showroom.html">3D bemutatóterem</a></li></ul></div>
+      <div><h2 class="fh">Kapcsolat</h2><ul><li><a href="tel:+36708025949" data-phone="text">+36 70 802 5949</a></li><li><a href="mailto:info@velnor.hu" data-mail="text">info@velnor.hu</a></li><li>Vác és környéke, valamint az ország egész területe</li><li><a href="kapcsolat.html">Minden elérhetőség</a></li></ul></div>
+      <div><h2 class="fh">Ajánlat</h2><ul><li><a href="ajanlatkeres.html">Részletes ajánlatkérés</a></li><li><a href="index.html#visszahivas">Visszahívást kérek</a></li><li><a href="adatkezeles.html">Adatkezelési tájékoztató</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="year">2027</span> Velnor Kft. · A látványképek illusztrációk.</span><span>Helyszíni felmérés: megrendelés esetén az árát jóváírjuk.</span></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Gyors elérés">
+  <a class="btn solid" href="tel:+36708025949" data-phone>Hívás</a>
+  <a class="btn" href="ajanlatkeres.html">Ajánlatot kérek</a>
+</nav>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/lead.js"></script>
+</body>
+</html>
