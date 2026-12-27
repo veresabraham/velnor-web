@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# A cégbejegyzés után: Allow: / és Sitemap: https://velnor.hu/sitemap.xml

@@ -25,7 +25,8 @@
   // live = the site runs on its own address; anywhere else (e.g. the Claude preview) the browser blocks sending out
   const live = () => (V.liveHosts || []).includes(location.hostname) || /\.velnor-web\.pages\.dev$/.test(location.hostname);
   async function send(payload, files) {
-    if (!live() || !V.crmEndpoint) return 'preview';
+    if (!live()) return 'preview';
+    if (!V.crmEndpoint) throw Object.assign(new Error('Az online ajánlatkérés hamarosan indul. Addig hívj minket: ' + V.phone + ', vagy írj: ' + V.email + '.'), { user: true });
     if (files && files.length) payload.fotok = await Promise.all([...files].slice(0, 4).map(shrink));
     let r;
     try { r = await fetch(V.crmEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
