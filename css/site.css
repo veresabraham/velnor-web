@@ -581,3 +581,25 @@ html, body { overflow-x: clip; }
 .btn.lux.ghost .ic { background: transparent; color: var(--fg); border: 1px solid rgba(242,239,232,.45); box-shadow: none; }
 .btn.lux.ghost:hover { border-color: var(--fg); }
 @media (max-aspect-ratio: 4/5) { .buildlog .logcta.lux { min-height: 54px; padding: 0 6px 0 22px; font-size: 14px; } .buildlog .logcta.lux .ic { width: 42px; height: 42px; } }
+
+/* ---- A telkeden (AR) ---- */
+.argrid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:22px;align-items:start}
+.arpanel{padding:22px;display:grid;gap:14px}
+.arrow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.archk{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}
+.archk input{width:20px;height:20px;accent-color:var(--accent)}
+.arinfo{font-size:15px;color:var(--muted,#b9b4ab);margin:0;min-height:42px}
+.arpanel .btn.lux{width:100%;justify-content:center}
+.arnote{font-size:14px;margin:0;color:var(--accent)}
+.ghostlink{justify-content:center;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.arview{padding:0;overflow:hidden}
+#arv{width:100%;height:min(62vh,560px);background:radial-gradient(120% 90% at 50% 20%,#2b2a28,#141413);--poster-color:transparent}
+.arload{display:grid;place-items:center;height:100%;color:#9c968c;font-size:15px}
+.arhelp{padding:14px 18px 18px;margin:0;font-size:14px}
+@media (max-width:860px){
+  .argrid{grid-template-columns:1fr}
+  #arv{height:50svh}
+  .phero h1{font-size:clamp(30px,8.4vw,40px)}
+}
+
+.arfab{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(201,169,110,.7);background:rgba(18,18,17,.82);color:#f3efe7;font:600 15px var(--f-body);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
