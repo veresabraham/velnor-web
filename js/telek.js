@@ -33,7 +33,7 @@ function materials(o) {
     beton: std({ name: 'Beton lábazat', color: 0x8d8b86, roughness: 0.9 }),
     wood: std({ name: 'WPC', color: 0x6e4a31, roughness: 0.7 }),
     teak: std({ name: 'WPC teak', color: 0x8a5d3b, roughness: 0.7 }),
-    trapez: std({ name: 'Trapézlemez', color: 0x2f3236, roughness: 0.4, metalness: 0.4, side: THREE.DoubleSide }),
+    trapez: std({ name: 'Trapézlemez', color: 0x383b3f, roughness: 0.5, metalness: 0.45, side: THREE.DoubleSide }),
     lezer: std({ name: 'Lézervágott lemez', map: TEX.lezer, color: TEX.lezer ? 0xffffff : 0x24211f, roughness: 0.45, metalness: 0.3, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide }),
     panel: std({ name: '3D panel', map: TEX.panel, color: TEX.panel ? 0xffffff : 0x2e342d, roughness: 0.5, metalness: 0.3, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide }),
   };
@@ -65,23 +65,28 @@ function plane(bag, mat, w, h, cx, cy, cz, ur, vr) {
   g.translate(cx, cy, cz); bag.add(mat, g);
 }
 function trapezSheet(bag, mat, x0, x1, y0, y1, z) {
-  const period = 0.2, depth = 0.025, pts = [];
-  for (let x = x0; x <= x1 + 1e-6; x += period / 4) {
-    const k = Math.round((x - x0) / (period / 4)) % 4;
-    pts.push([Math.min(x, x1), z + (k === 1 || k === 2 ? depth : 0)]);
+  // T18 kerítés-trapézlemez: 137,5 mm-es bordaosztás, 18 mm bordamagasság, egyenes élek, lapos (nem lekerekített) felületek
+  const P = 0.1375, H = 0.018, prof = [[0, 0], [0.072, 0], [0.084, H], [0.1255, H], [0.1375, 0]];
+  const pts = [];
+  for (let base = x0; base < x1 - 1e-6; base += P)
+    for (const [dx, dz] of prof) { const x = base + dx; if (x > x1 + 1e-6) break; pts.push([x, z + dz]); }
+  if (pts[pts.length - 1][0] < x1 - 1e-4) pts.push([x1, pts[pts.length - 1][1]]);
+  const pos = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [xa, za] = pts[i], [xb, zb] = pts[i + 1];
+    if (xb - xa < 1e-5) continue;
+    pos.push(xa, y0, za, xb, y0, zb, xa, y1, za,  xa, y1, za, xb, y0, zb, xb, y1, zb);
   }
-  const pos = [], idx = [];
-  pts.forEach(([x, zz]) => { pos.push(x, y0, zz, x, y1, zz); });
-  for (let i = 0; i < pts.length - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(pos.length / 3 * 2).fill(0), 2));
-  g.setIndex(idx); g.computeVertexNormals(); bag.add(mat, g);
+  g.computeVertexNormals();          // nem indexelt: minden lap saját normálist kap, éles bordák
+  bag.add(mat, g);
 }
 
 
 // ---- modern kő: valódi, egész kövekből rakott pillér és lábazat ----
-// Egy kő 40 cm hosszú, 20 cm magas, 20 cm mély; a 40 cm-es pillér és lábazat mélységben két kőből áll. A színes textúra (0,8 × 0,8 m) 4 sorban 2-2 követ mutat;
+// Egy kő 40 cm hosszú, 20 cm magas, 20 cm mély; a pillér és a lábazat alapból egy kő mély (20 cm). A színes textúra (0,8 × 0,8 m) 4 sorban 2-2 követ mutat;
 // ezekből a teljes kövekből választunk egyet-egyet minden kőhöz, hogy ne ismétlődjön.
 const BLK_L = 0.4, BLK_H = 0.2;
 const CROPS = [[0, 0], [512, 0], [256, 256], [0, 512], [512, 512], [256, 768]];   // bal felső sarok px-ben, 512 × 256 px-es kő
@@ -103,16 +108,16 @@ function stone(bag, mat, x0, x1, y0, y1, z0, z1, crop, f0, f1) {
   }
   bag.add(mat, g);
 }
-function stonePillar(bag, mat, x, courses, pw, seed) {
-  for (let c = 0; c < courses; c++) for (let r = 0; r < 2; r++)                  // elöl és hátul egy-egy kő
-    stone(bag, mat, x - pw / 2, x + pw / 2, c * BLK_H, (c + 1) * BLK_H, r ? 0 : -pw / 2, r ? pw / 2 : 0, CROPS[hash(seed + r * 7, c) % CROPS.length], 0, 1);
+function stonePillar(bag, mat, x, courses, pw, pd, seed) {
+  for (let c = 0; c < courses; c++)
+    stone(bag, mat, x - pw / 2, x + pw / 2, c * BLK_H, (c + 1) * BLK_H, -pd / 2, pd / 2, CROPS[hash(seed, c) % CROPS.length], 0, 1);
 }
 function stoneWall(bag, mat, a, b, courses, d, seed) {
-  for (let c = 0; c < courses; c++) for (let r = 0; r < 2; r++) {
+  for (let c = 0; c < courses; c++) {
     let x = a - (c % 2 ? BLK_L / 2 : 0), k = 0;                                    // kötésben rakva: minden második sor fél kővel eltolva
     while (x < b - 1e-6) {
       const s0 = Math.max(x, a), s1 = Math.min(x + BLK_L, b);
-      if (s1 - s0 > 0.005) stone(bag, mat, s0, s1, c * BLK_H, (c + 1) * BLK_H, r ? 0 : -d / 2, r ? d / 2 : 0, CROPS[hash(seed * 31 + c + r * 977, k) % CROPS.length], (s0 - x) / BLK_L, (s1 - x) / BLK_L);
+      if (s1 - s0 > 0.005) stone(bag, mat, s0, s1, c * BLK_H, (c + 1) * BLK_H, -d / 2, d / 2, CROPS[hash(seed * 31 + c, k) % CROPS.length], (s0 - x) / BLK_L, (s1 - x) / BLK_L);
       x += BLK_L; k++;
     }
   }
@@ -124,7 +129,8 @@ export function build(o) {
   // modern kőnél a magasság egész kövekből jön ki (20 cm-es sorok); a fedlap ezen felül van
   const H = o.pillar === 'mko' ? Math.max(4, Math.round(o.height / BLK_H)) * BLK_H : o.height;
   const stone = o.pillar !== 'acel';
-  const pw = stone ? 0.4 : 0.08;
+  const pw = stone ? 0.4 : 0.08;          // pillér szélessége (utca felől)
+  const pd = stone ? 0.2 : 0.08;          // pillér és lábazat mélysége: alapból 20 cm
   const pm = o.pillar === 'mko' ? M.mko : o.pillar === 'zsalu' ? M.zsalu : M.antr;
   const pUV = o.pillar === 'mko' ? [0.8, 0.8] : o.pillar === 'zsalu' ? [2.4, 0.4] : null;
   const n = Math.max(1, Math.round((L - pw) / (2.5 + pw)));
@@ -136,11 +142,11 @@ export function build(o) {
   // pillars
   xs.forEach((x, i) => {
     if (o.pillar === 'mko') {
-      stonePillar(bag, pm, x, Math.round(H / BLK_H), pw, i + 1);
-      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.025, 0);
+      stonePillar(bag, pm, x, Math.round(H / BLK_H), pw, pd, i + 1);
+      box(bag, M.cap, pw + 0.08, 0.05, pd + 0.08, x, H + 0.025, 0);
     } else if (stone) {
-      box(bag, pm, pw, H, pw, x, H / 2, 0, pUV);
-      box(bag, M.cap, pw + 0.08, 0.05, pw + 0.08, x, H + 0.025, 0);
+      box(bag, pm, pw, H, pd, x, H / 2, 0, pUV);
+      box(bag, M.cap, pw + 0.08, 0.05, pd + 0.08, x, H + 0.025, 0);
     } else {
       box(bag, M.antr, pw, H, pw, x, H / 2, 0);
       box(bag, M.antr, pw + 0.02, 0.01, pw + 0.02, x, H + 0.005, 0);
@@ -150,9 +156,9 @@ export function build(o) {
   for (let i = 0; i < n; i++) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
-      if (o.pillar === 'mko') stoneWall(bag, pm, a, b, Math.round(hb / BLK_H), pw, i + 101);
-      else box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
-      if (stone) box(bag, M.cap, w, 0.05, pw + 0.08, cx, hb + 0.025, 0);   // a lábazat fedlapja 4 cm-t lóg ki, mint a valóságban
+      if (o.pillar === 'mko') stoneWall(bag, pm, a, b, Math.round(hb / BLK_H), pd, i + 101);
+      else box(bag, bm, w, hb, stone ? pd : 0.2, cx, hb / 2, 0, stone ? pUV : null);
+      if (stone) box(bag, M.cap, w, 0.05, pd + 0.08, cx, hb + 0.025, 0);   // a lábazat fedlapja 4 cm-t lóg ki, mint a valóságban
     }
     const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
     const rail = (yy) => box(bag, M.antr, w, 0.04, 0.04, cx, yy, 0);
@@ -183,7 +189,8 @@ export function build(o) {
       }
       case 'trapez': {
         rail(y0 + 0.1); rail(y1 - 0.1);
-        trapezSheet(bag, M.trapez, a, b, y0, y1, 0.025);
+        trapezSheet(bag, M.trapez, a + 0.005, b - 0.005, y0, y1, 0.022);
+        box(bag, M.antr, w - 0.01, 0.03, 0.05, cx, y1 - 0.01, 0.03);   // felső U-záróprofil, ahogy a kész kerítéseken
         break;
       }
       case '3d': {    // 3D táblás kerítés: hálós panel (5×20 cm), alul-felül peremmel
@@ -230,7 +237,15 @@ async function update() {
 }
 
 form.addEventListener('submit', (e) => { e.preventDefault(); update(); });
-form.addEventListener('change', () => update());
+// A 3D táblás kerítés rendszerként, saját acél oszloppal kapható: kőpillérrel nem választható
+function syncSystem(changed) {
+  const f = form.elements.front, pl = form.elements.piller;
+  if (changed === f && f.value === '3d') pl.value = 'acel';
+  if (changed === pl && pl.value !== 'acel' && f.value === '3d') f.value = 'lec';
+  [...pl.options].forEach((op) => { op.disabled = f.value === '3d' && op.value !== 'acel'; });
+  $('#sysnote').hidden = f.value !== '3d';
+}
+form.addEventListener('change', (e) => { syncSystem(e.target); update(); });
 $('#arstart').addEventListener('click', async () => {
   await update();
   if (mv.canActivateAR) mv.activateAR();
