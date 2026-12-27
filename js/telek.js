@@ -107,7 +107,7 @@ export function build(o) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
       box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
-      if (stone) box(bag, M.cap, w, 0.05, pw + 0.06, cx, hb + 0.025, 0);
+      if (stone) box(bag, M.cap, w, 0.05, pw, cx, hb + 0.025, 0);   // a lábazat fedlapja sem lóg ki: egy sík
     }
     const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
     const rail = (yy) => box(bag, M.antr, w, 0.04, 0.04, cx, yy, 0);
