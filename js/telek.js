@@ -23,11 +23,16 @@ const ready = Promise.all([
 const stoneCache = {};
 const stoneTex = (k) => (stoneCache[k] ||= tex('tex/modern_' + k + '.jpg'));
 
+// fedlap: a kő színének világosabb, sima változata (mint a valódi képen)
+const CAP_HEX = { barna: 0xb7a58d, mokka: 0x7d6a5a, beige: 0xcfbfa3, agyagszurke: 0xa29f99, jegszurke: 0xc6c9c9, tortfeher: 0xe0dbd0 };
+
 const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, o));
 function materials(o) {
   return {
     antr: std({ name: 'Antracit acél', color: 0x2b2e31, roughness: 0.45, metalness: 0.35 }),
-    cap: std({ name: 'Fedlap antracit', color: 0x34373b, roughness: 0.55, metalness: 0.2 }),
+    cap: o.pillar === 'mko'
+      ? std({ name: 'Fedlap kő', color: CAP_HEX[o.stone] || 0xb8a990, roughness: 0.85 })
+      : std({ name: 'Fedlap antracit', color: 0x34373b, roughness: 0.55, metalness: 0.2 }),
     mko: std({ name: 'Modern kő', map: o.stoneTex, color: o.stoneTex ? 0xffffff : 0x9e8a74, roughness: 0.85 }),
     zsalu: std({ name: 'Színezett zsalukő', map: TEX.zsalu, color: TEX.zsalu ? 0xffffff : 0xe4e0d8, roughness: 0.9 }),
     beton: std({ name: 'Beton lábazat', color: 0x8d8b86, roughness: 0.9 }),
@@ -106,10 +111,10 @@ export function build(o) {
   for (let i = 0; i < n; i++) {
     const a = xs[i] + pw / 2, b = xs[i + 1] - pw / 2, w = b - a, cx = (a + b) / 2;
     if (o.base) {
-      box(bag, bm, w, hb, stone ? 0.3 : 0.2, cx, hb / 2, 0, stone ? pUV : null);
-      if (stone) box(bag, M.cap, w, 0.04, 0.34, cx, hb + 0.02, 0);
+      box(bag, bm, w, hb, stone ? pw : 0.2, cx, hb / 2, 0, stone ? pUV : null);
+      if (stone) box(bag, M.cap, w, 0.05, pw + 0.06, cx, hb + 0.025, 0);
     }
-    const y0 = o.base ? hb + (stone ? 0.06 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
+    const y0 = o.base ? hb + (stone ? 0.07 : 0.04) : 0.06, y1 = H - 0.02, h = y1 - y0, cy = (y0 + y1) / 2;
     const rail = (yy) => box(bag, M.antr, w, 0.04, 0.04, cx, yy, 0);
     switch (o.front) {
       case 'lec': {   // fém kerítésléc 8 cm, 2 cm hézag
