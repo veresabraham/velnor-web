@@ -35,6 +35,8 @@ function materials(o) {
     teak: std({ name: 'WPC teak', color: 0x8a5d3b, roughness: 0.7 }),
     trapez: std({ name: 'Trapézlemez', color: 0x383b3f, roughness: 0.5, metalness: 0.45, side: THREE.DoubleSide }),
     lezer: std({ name: 'Lézervágott lemez', map: TEX.lezer, color: TEX.lezer ? 0xffffff : 0x24211f, roughness: 0.45, metalness: 0.3, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide }),
+    antr2: std({ name: 'Antracit lamella', color: 0x2e3135, roughness: 0.5, metalness: 0.3 }),
+    wire: std({ name: '3D drót', color: 0x30343a, roughness: 0.45, metalness: 0.4 }),
     panel: std({ name: '3D panel', map: TEX.panel, color: TEX.panel ? 0xffffff : 0x2e342d, roughness: 0.5, metalness: 0.3, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide }),
   };
 }
@@ -58,6 +60,10 @@ function box(bag, mat, w, h, d, cx, cy, cz, uvm) {
     }
   }
   bag.add(mat, g);
+}
+function seg(bag, mat, x, ya, za, yb, zb) {
+  const len = Math.hypot(yb - ya, zb - za), g = new THREE.BoxGeometry(0.005, len, 0.005);
+  g.rotateX(Math.atan2(zb - za, yb - ya)); g.translate(x, (ya + yb) / 2, (za + zb) / 2); bag.add(mat, g);
 }
 function plane(bag, mat, w, h, cx, cy, cz, ur, vr) {
   const g = new THREE.PlaneGeometry(w, h); const uv = g.attributes.uv;
@@ -198,9 +204,33 @@ export function build(o) {
         box(bag, M.antr, w - 0.01, 0.03, 0.05, cx, y1 - 0.01, 0.03);   // felső U-záróprofil, ahogy a kész kerítéseken
         break;
       }
-      case '3d': {    // 3D táblás kerítés: hálós panel (5×20 cm), alul-felül peremmel
-        rail(y0 + 0.02); rail(y1 - 0.02);
-        plane(bag, M.panel, w, h, cx, cy, 0, w / 0.2, h / 0.2);
+      case 'lamella': { // Classic: vízszintes fém lamella keretben (mint a Classic videón): 13 cm-es lécek, 2 cm hézag
+        const fy0 = o.base ? y0 : 0.05, fh = y1 - fy0, fcy = (fy0 + y1) / 2;
+        box(bag, M.antr, 0.04, fh, 0.04, a + 0.03, fcy, 0); box(bag, M.antr, 0.04, fh, 0.04, b - 0.03, fcy, 0);   // oldalsó U-keret
+        box(bag, M.antr, w - 0.02, 0.04, 0.04, cx, y1 - 0.02, 0); box(bag, M.antr, w - 0.02, 0.04, 0.04, cx, fy0 + 0.02, 0);
+        const k = Math.max(1, Math.floor((fh - 0.08 + 0.02) / 0.15)), gap = (fh - 0.08 - k * 0.13) / Math.max(1, k - 1);
+        for (let j = 0; j < k; j++) box(bag, M.antr2, w - 0.1, 0.13, 0.018, cx, fy0 + 0.04 + 0.065 + j * (0.13 + gap), 0);
+        break;
+      }
+      case '3d': {    // 3D táblás kerítés: valódi drótháló, 5 cm-es függőleges és 20 cm-es vízszintes osztás, V-hajlításokkal
+        const fy0 = o.base ? y0 : 0.05, fh = y1 - fy0, r = 0.0025;
+        const bends = fh >= 1.9 ? 4 : fh >= 1.4 ? 3 : 2, bh = 0.1, bd = 0.045;
+        // a hajlítások egyenletesen elosztva; minden függőleges drót a hajlításnál előre kitér
+        const bc = Array.from({ length: bends }, (_, q) => fy0 + (fh * (q + 0.5)) / bends);
+        const wires = Math.max(2, Math.round((w - 0.04) / 0.05) + 1), dx = (w - 0.04) / (wires - 1);
+        for (let q = 0; q < wires; q++) {
+          const x = a + 0.02 + q * dx; let yy = fy0;
+          for (const c of bc) {
+            box(bag, M.wire, r * 2, c - bh / 2 - yy, r * 2, x, (yy + c - bh / 2) / 2, 0);
+            seg(bag, M.wire, x, c - bh / 2, 0, c, bd); seg(bag, M.wire, x, c, bd, c + bh / 2, 0);
+            yy = c + bh / 2;
+          }
+          box(bag, M.wire, r * 2, y1 - yy, r * 2, x, (yy + y1) / 2, 0);
+        }
+        for (let yy = fy0 + 0.02; yy <= y1 + 1e-6; yy += 0.2) {                       // vízszintes drótok (hajlításnál előre)
+          const z = bc.some((c) => Math.abs(c - yy) < bh / 2) ? bd * (1 - Math.abs(bc.find((c) => Math.abs(c - yy) < bh / 2) - yy) / (bh / 2)) : 0;
+          box(bag, M.wire, w - 0.02, r * 2.4, r * 2.4, cx, yy, z);
+        }
         break;
       }
     }
@@ -256,4 +286,14 @@ $('#arstart').addEventListener('click', async () => {
   if (mv.canActivateAR) mv.activateAR();
   else $('#arnote').hidden = false;
 });
+// előválasztás a linkből, pl. telek.html?front=lamella&piller=acel&labazat=0 (Classic csomag)
+{
+  const q = new URLSearchParams(location.search), F = form.elements;
+  if (q.get('front') && [...F.front.options].some((op) => op.value === q.get('front'))) F.front.value = q.get('front');
+  if (q.get('piller') && [...F.piller.options].some((op) => op.value === q.get('piller'))) F.piller.value = q.get('piller');
+  if (q.get('labazat') === '0') F.labazat.checked = false;
+  if (q.get('hossz')) F.hossz.value = q.get('hossz');
+  if (q.get('magassag')) F.magassag.value = q.get('magassag');
+  syncSystem(F.front);
+}
 update();

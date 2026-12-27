@@ -217,3 +217,27 @@
 
   const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* csomagvideó: függőleges videó teljes képernyős nézetben */
+(() => {
+  const btns = document.querySelectorAll('.pkplay');
+  if (!btns.length) return;
+  const box = document.createElement('div');
+  box.className = 'vbox'; box.hidden = true;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Videó');
+  box.innerHTML = '<video playsinline controls preload="none"></video><button class="vclose" type="button" aria-label="Bezárás">×</button>';
+  document.body.appendChild(box);
+  const v = box.querySelector('video'), x = box.querySelector('.vclose');
+  let last = null;
+  const close = () => { v.pause(); box.hidden = true; document.documentElement.classList.remove('vopen'); if (last) last.focus(); };
+  btns.forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault(); last = b;
+    if (v.getAttribute('src') !== b.dataset.video) { v.src = b.dataset.video; v.poster = b.dataset.poster || ''; }
+    box.hidden = false; document.documentElement.classList.add('vopen'); x.focus();
+    v.currentTime = 0; v.play().catch(() => {});
+  }));
+  x.addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+  v.addEventListener('ended', close);
+})();
