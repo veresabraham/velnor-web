@@ -255,7 +255,7 @@ export function build(o) {
   if (o.big !== 'nincs') { addPillar(gpw, false); gates.push({ kind: o.big, a: cur, b: cur + o.bigW }); cur += o.bigW; }
   const fenceStart = cur;
   const rest = L / 2 - fenceStart;                 // ennyi marad a kerítésmezőknek (pillérekkel)
-  if (gates.length && rest < pw + 1.0) return { error: `A kapukkal együtt legalább ${(L - rest + pw + 1).toLocaleString('hu-HU', { maximumFractionDigits: 1 })} m hosszúság kell.` };
+  if (gates.length && rest < pw + 1.0) return { error: `A kapukkal együtt legalább ${(L - rest + pw + 1).toLocaleString(document.documentElement.lang || 'hu', { maximumFractionDigits: 1 })} m hosszúság kell.` };
   const n = Math.max(1, Math.round((rest - pw) / (2.5 + pw)));
   const s = (rest - pw) / n;
   for (let i = 0; i <= n; i++) pillars.push({ x: fenceStart + pw / 2 + i * s, w: i === 0 && gates.length ? Math.max(pw, gpw) : pw, fence: true });
@@ -367,8 +367,8 @@ async function update() {
   mv.cameraTarget = `${(-o.length / 2 + near / 2).toFixed(2)}m ${(o.height / 2).toFixed(2)}m 0m`;
   mv.cameraOrbit = `-32deg 76deg ${(near * 1.25 + 2).toFixed(1)}m`;
   mv.maxCameraOrbit = `auto auto ${(o.length * 1.6 + 4).toFixed(0)}m`;
-  const fmt = (v) => v.toLocaleString('hu-HU', { maximumFractionDigits: 2 });
-  const gateTxt = [o.small ? `${fmt(o.smallW)}\u00a0m-es kiskapu` : '', o.big !== 'nincs' ? `${fmt(o.bigW)}\u00a0m-es ${o.big === 'tolo' ? 'tolókapu' : 'kétszárnyú nyílókapu'}` : ''].filter(Boolean).join(' és ');
+  const fmt = (v) => v.toLocaleString(document.documentElement.lang || 'hu', { maximumFractionDigits: 2 });
+  const gateTxt = [o.small ? `${fmt(o.smallW)} m-es kiskapu` : '', o.big !== 'nincs' ? `${fmt(o.bigW)} m-es ${o.big === 'tolo' ? 'tolókapu' : 'kétszárnyú nyílókapu'}` : ''].filter(Boolean).join(' és ');
   info.textContent = (o.pillar === 'mko' && Math.abs(r.H - o.height) > 0.001 ? `Modern kőnél 20 cm-es kősorok vannak, ezért ${fmt(r.H)} m magassággal számoltunk. ` : '') + `${fmt(o.length)} m hosszú, ${fmt(r.H)} m magas kerítés${gateTxt ? ' (benne ' + gateTxt + ')' : ''}: ${r.n} kerítésmező, egy mező kb. ${fmt(r.bayW)} m.` + (o.pillar === 'mko' ? ` Pillérenként ${r.courses} kő${o.base ? `, a lábazat ${r.baseCourses} sor` : ''}, felül fedlap.` : '');
   const q = new URLSearchParams({ front: form.querySelector('[name=front] option:checked').textContent, hossz: String(o.length), magassag: String(o.height) });
   if (gateTxt) q.set('kapu', gateTxt);

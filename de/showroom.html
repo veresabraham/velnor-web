@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Showroom – Velnor</title>
+<meta name="claude:search" content="A Velnor 3D kerítés-bemutatóterme: öt ház egy utcában, mindegyik előtt más kerítéscsomag. Forgatható, közelíthető, kapunyitással, saját összeállítással és ajánlatkérő gombbal.">
+<meta name="description" content="Umrunden Sie die fünf Velnor-Zaunpakete in 3D, stellen Sie Ihren eigenen zusammen und fordern Sie ein Angebot an.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<style>
+:root{--glass:rgba(20,22,25,.84);--line:rgba(255,255,255,.10);--txt:#F2EFE8;--mut:#A3A8AF;--acc:#E8A33D;--acc2:#F2B85E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--txt);
+  background:linear-gradient(180deg,#a9c4dc 0%,#cfdde8 38%,#e4eaee 60%,#e4eaee 100%)}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}#c:focus-visible{outline:2px solid var(--acc);outline-offset:-6px}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+button{font:inherit;color:inherit;cursor:pointer}
+.brand{position:fixed;top:18px;left:20px;padding:10px 16px 10px 14px;display:flex;align-items:center;gap:12px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc2),var(--acc));display:grid;place-items:center;color:#1b1d1f;font-weight:800;font-size:15px}
+.brand b{display:block;letter-spacing:.22em;font-size:14px;font-weight:800}
+.brand span{display:block;font-size:12px;color:var(--mut);letter-spacing:.04em;border-left:1px solid var(--line);padding-left:12px}
+.brand .back{margin-left:6px;font-size:13px;font-weight:600;color:var(--acc2);text-decoration:none;padding:6px 10px;border-radius:9px;border:1px solid rgba(217,166,91,.45)}
+.brand .back:hover{background:rgba(217,166,91,.14)}
+#views{position:fixed;top:84px;right:18px;display:flex;gap:4px;padding:5px;align-items:center}
+#views button{background:none;border:0;padding:9px 13px;border-radius:11px;font-size:13px;font-weight:600;color:#d6d8da;white-space:nowrap}
+#views button:hover{background:rgba(255,255,255,.07)}
+#views button.on{background:#f3f2ef;color:#16191c}
+#views .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+#gateBtn{border:1px solid rgba(217,166,91,.55)!important;color:var(--acc2)!important}
+#gateBtn.open{background:rgba(217,166,91,.16)!important}
+#panel{position:fixed;top:148px;right:18px;width:318px;max-height:calc(100% - 168px);overflow:auto;padding:20px 20px 18px}
+#panel::-webkit-scrollbar{width:6px}#panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);font-weight:700}
+#panel h2{margin:6px 0 6px;font-size:23px;font-weight:800;letter-spacing:-.01em}
+.desc{margin:0 0 16px;color:#c3c7cb;font-size:13.5px;line-height:1.5}
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.row span{color:var(--mut)}.row b{font-weight:700;text-align:right}
+.lbl{display:flex;justify-content:space-between;margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.lbl span{text-transform:none;letter-spacing:0;color:var(--txt);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;color:#dfe1e3}
+.chip:hover{border-color:rgba(255,255,255,.3)}
+.chip.on{background:#f3f2ef;color:#16191c;border-color:#f3f2ef}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.18);padding:0;position:relative}
+.sw button.on{outline:2px solid var(--acc2);outline-offset:2px}
+.cta{margin-top:18px;width:100%;border:0;border-radius:999px;min-height:48px;padding:0 24px;font-weight:600;font-size:15px;background:var(--acc);color:#141619;cursor:pointer}.cta:hover{background:var(--acc2)}
+.cta:hover{filter:brightness(1.06)}
+#tabs{position:fixed;top:18px;right:18px;display:flex;gap:4px;padding:5px}
+#tabs button{background:none;border:0;padding:9px 14px;border-radius:11px;text-align:left;min-width:118px}
+#tabs button small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;letter-spacing:.12em}
+#tabs button b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap}
+#tabs button:hover{background:rgba(255,255,255,.07)}
+#tabs button.on{background:#f3f2ef;color:#16191c}#tabs button.on small{color:#7A5A2C}
+#hint{position:fixed;left:20px;bottom:24px;font-size:12px;color:#3e464d;background:rgba(255,255,255,.55);padding:7px 11px;border-radius:9px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#e4eaee;color:#30363b;font-weight:700;letter-spacing:.1em;z-index:20;transition:opacity .6s}
+#modal{position:fixed;inset:0;background:rgba(10,12,14,.55);display:grid;place-items:center;z-index:30;padding:16px}
+#modal[hidden]{display:none}
+.card{width:min(460px,100%);max-height:calc(100% - 20px);overflow:auto;padding:24px;background:#1b1e21;border-radius:18px;border:1px solid var(--line)}
+.card h3{margin:4px 0 12px;font-size:21px}
+.sum{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin-bottom:14px}
+.card label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 5px}
+.card input,.card textarea{width:100%;background:#25292d;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--txt);font:inherit;font-size:14px}
+.card textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:16px}
+.ghost{flex:0 0 auto;background:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700}
+.acts .cta{margin:0;flex:1}
+.err{color:#ff9f8a;font-size:12.5px;margin-top:8px;min-height:1em}
+.note{font-size:12px;color:var(--mut);line-height:1.45;margin-top:10px}
+#out{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;min-height:180px}
+@media (max-width:820px){
+  .brand{top:10px;left:10px;padding:7px 12px}.brand span{display:none}
+  #tabs{top:58px;left:10px;right:10px;overflow-x:auto}
+  #views{top:120px;left:10px;right:10px;overflow-x:auto}
+  #views button{padding:8px 10px;font-size:12.5px}
+  #panel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:34vh;padding:14px 16px}
+  #panel h2{font-size:19px}.desc{display:none}
+  #tabs button{min-width:104px;padding:8px 10px}
+  #hint{display:none}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"../js/vendor/three.module.min.js","three/addons/":"../js/vendor/addons/"}}
+</script>
+</head>
+<body>
+<main aria-label="3D-Showroom"><canvas id="c" tabindex="0" aria-label="3D-Szene: fünf Häuser in einer Straße, vor jedem ein anderes Velnor-Zaunpaket"></canvas><div id="hint" role="note">Ziehen zum Drehen · Scrollen zum Zoomen · ← → Paket wechseln</div></main>
+<header class="brand glass"><a href="index.html" aria-label="Zurück zur Velnor-Website" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><img src="../img/logo-light.png" alt="Velnor" style="height:26px;width:auto;display:block"><span>3D-Showroom</span></a><a href="index.html" class="back">← Website</a></header>
+<div id="views" class="glass">
+  <button data-v="overview">Übersicht</button>
+  <button data-v="close">Nahansicht</button>
+  <button data-v="gates">Tore</button>
+  <button data-v="bound">Seiten- und Rückzaun</button>
+  <span class="sep"></span>
+  <button id="gateBtn">Tore öffnen</button>
+</div>
+<aside id="panel" class="glass"></aside>
+<nav id="tabs" class="glass"></nav>
+<div id="loading">VELNOR · WIRD GELADEN…</div>
+<div id="modal" hidden><div class="card" id="card"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- Adatok ---------- */
+const COLORS = {
+  antracit:{name:'Antracit', code:'RAL 7016', hex:'#383e42'},
+  grafit:{name:'Grafitfekete', code:'RAL 9011', hex:'#27292b'},
+  feher:{name:'Weiß', code:'RAL 9016', hex:'#ecece6'},
+  ezust:{name:'Silber', code:'RAL 9006', hex:'#a3a6a5'},
+  barna:{name:'Csokibarna', code:'RAL 8017', hex:'#46332e'},
+  dio:{name:'Nussbaum', code:'Holzfarbe', hex:'#6b4a33'},
+  teak:{name:'Teak', code:'Holzfarbe', hex:'#906c49'}
+};
+const PILLARS = {zart:'Pulverbeschichtete Stahlpfosten', zsalu:'Farbiger Schalungsstein', modern:'Moderner Zaunstein'};
+const FRONTS  = {uc:'Pflegeleichte Zaunlatten (U+C-Profil)', wpcV:'WPC senkrecht', wpcH:'WPC waagerecht', laser:'Lasergeschnittenes Blech'};
+const BOUNDS  = {'3d':'3D-Gittermattenzaun', trapez:'Pflegeleichtes Trapezblech', kmk11:'Betonzaun mit Holzmuster (KMK-11)', kmk9:'Betonzaun mit Wellenmuster (KMK-9)', sima:'Glatter Betonzaun'};
+const PREMIUM_BOUNDS = {kmk11:'Holzmuster (KMK-11)', kmk9:'Welle (KMK-9)'};
+const STONES = {barna:'Beige-braun', mokka:'Mokka', beige:'Beige', agyagszurke:'Tongrau', jegszurke:'Eisgrau', tortfeher:'Altweiß'};
+const STONE_HEX = {barna:'#9e8a74', mokka:'#685648', beige:'#c4b296', agyagszurke:'#8c8983', jegszurke:'#b6babb', tortfeher:'#d6d1c6'};
+
+const PK = [
+  {name:'Velnor Classic', desc:'Ein klarer Metallzaun: pulverbeschichtete Stahlpfosten, Füllung aus pflegeleichten Zaunlatten, Seitenzaun aus 3D-Gittermatten.'},
+  {name:'Velnor Plus', desc:'Pulverbeschichtete Stahlpfosten, senkrechte WPC-Füllung, Seitenzaun aus pflegeleichtem Trapezblech.'},
+  {name:'Velnor Prémium', desc:'Pfeiler und Sockel aus farbigem Schalungsstein, waagerechte WPC-Füllung, Seitenzaun aus gemustertem Beton (Holz- oder Wellenmuster).'},
+  {name:'Velnor Exclusive', desc:'Pfeiler und Sockel aus modernem Zaunstein mit Abdeckungen in Zaunfarbe, Füllung aus lasergeschnittenem Zierblech, Seitenzaun aus glattem Beton.'},
+  {name:'Velnor Variant', variant:true, desc:'Stellen Sie Ihren eigenen Zaun zusammen: Wählen Sie Pfeiler, Füllung, Seitenzaun und Farbe – die Szene aktualisiert sich sofort.'}
+];
+const CFG = [
+  {pillar:'zart',   front:'uc',    boundary:'3d',      color:'antracit'},
+  {pillar:'zart',   front:'wpcV',  boundary:'trapez',  color:'dio'},
+  {pillar:'zsalu',  front:'wpcH',  boundary:'kmk11',   color:'teak'},
+  {pillar:'modern', front:'laser', boundary:'sima',    color:'grafit',   stone:'barna'},
+  {pillar:'modern', front:'wpcV',  boundary:'kmk9',    color:'antracit', stone:'barna'}
+];
+const SP = 30;                    // telektávolság az utcán
+const P  = [-12,-9.6,-7.2,-4.8,-2.4,0,1.4,6.0,8.0,10.0,12]; // pillérek (5→6 kiskapu, 6→7 nagykapu)
+
+/* ---------- Renderer, jelenet ---------- */
+const canvas = document.getElementById('c');
+let renderer;
+try{
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+}catch(e){
+  document.getElementById('loading').textContent='Ihr Browser unterstützt keine 3D-Darstellung (WebGL).';
+  throw e;
+}
+const DPR=window.devicePixelRatio||1;
+let quality=2; // 2 = magas, 1 = közepes, 0 = alap (lassú gépen magától lép vissza)
+const PR=[Math.min(DPR,1),Math.min(DPR,1.5),Math.min(DPR*1.5,2.5)];
+renderer.setPixelRatio(PR[quality]);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const ANI = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog('#e4eaee', 70, 190);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false;
+controls.minDistance = 1.4;
+controls.maxPolarAngle = 1.47;
+controls.minAzimuthAngle = -1.25; controls.maxAzimuthAngle = 1.25;
+controls.rotateSpeed = 0.6; controls.zoomSpeed = 0.9;
+
+// környezeti tükröződés (fém, üveg, festett felületek)
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.55;
+scene.add(new THREE.HemisphereLight('#dce9f7', '#6f7a5c', 0.75));
+const sun = new THREE.DirectionalLight('#fff1dc', 2.9);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:1,far:100});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025;
+scene.add(sun, sun.target);
+
+/* ---------- Segédek ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function makeTex(w,h,draw,srgb=true){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if(srgb)t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANI; return t;
+}
+function speckle(g,w,h,r,n,a){for(let i=0;i<n;i++){const d=r()<.5;g.fillStyle=`rgba(${d?0:255},${d?0:255},${d?0:255},${a*r()})`;g.fillRect(r()*w,r()*h,1+r()*2.5,1+r()*2.5);}}
+function roundPoly(g,pts,rad){const n=pts.length;const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(pts[n-1],pts[0]);g.moveTo(m[0],m[1]);for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];const mm=mid(p,q);g.arcTo(p[0],p[1],mm[0],mm[1],rad);}g.closePath();}
+
+const TEX = {};
+// faerezet (függőleges / vízszintes)
+function grain(hor){
+  const W=hor?1024:128,H=hor?128:1024;
+  return makeTex(W,H,(g)=>{const r=rng(hor?11:12);g.fillStyle='#efefef';g.fillRect(0,0,W,H);
+    const across=hor?H:W,len=hor?W:H;
+    for(let i=0;i<55;i++){const base=r()*across,amp=1.5+r()*5,fr=.002+r()*.007,ph=r()*6.3,sh=70+Math.floor(r()*80);
+      g.strokeStyle=`rgba(${sh},${sh-6},${sh-14},${.25+r()*.45})`;g.lineWidth=.6+r()*2.6;g.beginPath();
+      for(let s=0;s<=len;s+=8){const o=base+Math.sin(s*fr+ph)*amp;if(hor){s?g.lineTo(s,o):g.moveTo(s,o);}else{s?g.lineTo(o,s):g.moveTo(o,s);}}
+      g.stroke();}
+    speckle(g,W,H,r,1200,.12);});
+}
+TEX.grainV = grain(false); TEX.grainH = grain(true);
+// kőmintás betonpanel (1 panel = 1 textúra) – szürkés, erősebb kontraszt
+TEX.stone = makeTex(1024,256,(g,W,H)=>{const r=rng(7);g.fillStyle='#5e5f5d';g.fillRect(0,0,W,H);
+  let y=0;while(y<H-4){const rh=Math.min(H-y,44+r()*40);let x=-r()*50;
+    while(x<W){const sw=70+r()*120;const m=4;
+      const pts=[[x+m+r()*8,y+m+r()*6],[x+sw*.5,y+m-1+r()*4],[x+sw-m-r()*8,y+m+r()*6],[x+sw-m-r()*6,y+rh*.5],[x+sw-m-r()*6,y+rh-m-r()*6],[x+sw*.5,y+rh-m+1-r()*4],[x+m+r()*6,y+rh-m-r()*6],[x+m-1+r()*4,y+rh*.5]];
+      const v=Math.floor(150+r()*62);g.fillStyle=`rgb(${v},${v},${v-2})`;g.beginPath();roundPoly(g,pts,9);g.fill();
+      g.save();g.clip();const gr=g.createLinearGradient(x,y,x+sw*.3,y+rh);gr.addColorStop(0,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=gr;g.fillRect(x,y,sw,rh);speckle(g,W,H,r,0,0);g.restore();
+      g.strokeStyle='rgba(30,30,30,.55)';g.lineWidth=2.5;g.stroke();x+=sw;}
+    y+=rh;}
+  speckle(g,W,H,r,9000,.16);});
+// színezett zsalukő (1 m × 1 m)
+TEX.zsalu = makeTex(512,512,(g,W,H)=>{const r=rng(3);g.fillStyle='#e2ddd5';g.fillRect(0,0,W,H);
+  for(let i=0;i<260;i++){const x=r()*W,y=r()*H,rad=8+r()*40,a=.03+r()*.05;const gr=g.createRadialGradient(x,y,0,x,y,rad);const c=r()<.5?'255,255,255':'120,112,100';gr.addColorStop(0,`rgba(${c},${a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(x-rad,y-rad,rad*2,rad*2);}
+  speckle(g,W,H,r,9000,.10);});
+// modernkő (1 m × 1 m)
+TEX.modern = makeTex(512,512,(g,W,H)=>{const r=rng(5);g.fillStyle='#2f3031';g.fillRect(0,0,W,H);
+  let y=0;while(y<H){const rh=Math.min(H-y,30+Math.floor(r()*4)*14);let x=-Math.floor(r()*120);
+    while(x<W){const sw=90+r()*210;const v=Math.floor(92+r()*80);g.fillStyle=`rgb(${v},${v},${v+2})`;g.fillRect(x+2,y+2,sw-3,rh-3);
+      for(let k=0;k<40;k++){g.fillStyle=`rgba(0,0,0,${.05+r()*.12})`;g.fillRect(x+2+r()*(sw-6),y+2+r()*(rh-5),4+r()*24,1+r()*2);}
+      x+=sw;}
+    y+=rh;}
+  speckle(g,W,H,r,6000,.12);});
+// lézervágott minta (alpha, 0,6 m csempe)
+TEX.laserOld = makeTex(512,512,(g,W,H)=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';g.fillStyle='#000';
+  const n=6,s=W/n;
+  for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){
+    const cx=i*s,cy=j*s;const d=Math.hypot(i-n/2,j-n/2)/(n/2);const rr=s*.44*(1-.45*d);
+    for(let k=0;k<4;k++){g.beginPath();g.ellipse(cx,cy,rr,rr*.26,k*Math.PI/4,0,Math.PI*2);g.fill();}
+    const cx2=cx+s/2,cy2=cy+s/2;g.beginPath();g.arc(cx2,cy2,s*.09*(1+.6*d),0,Math.PI*2);g.fill();
+  }},false);
+// 3D táblás háló (alpha, 1 m csempe)
+TEX.mesh = makeTex(512,512,(g,W,H)=>{g.clearRect(0,0,W,H);g.fillStyle='#fff';
+  for(let x=0;x<W;x+=25.6)g.fillRect(x,0,3.2,H);for(let y=0;y<H;y+=102.4)g.fillRect(0,y,W,3.6);},false);
+// tetőcserép
+TEX.roof = makeTex(256,256,(g,W,H)=>{const r=rng(9);g.fillStyle='#e9e9e9';g.fillRect(0,0,W,H);
+  for(let row=0;row<8;row++){const y=row*32;const gr=g.createLinearGradient(0,y,0,y+32);gr.addColorStop(0,'rgba(255,255,255,.12)');gr.addColorStop(.85,'rgba(0,0,0,.10)');gr.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=gr;g.fillRect(0,y,W,32);
+    const off=row%2?32:0;g.fillStyle='rgba(0,0,0,.18)';for(let x=off;x<W;x+=64)g.fillRect(x,y,2,32);}
+  speckle(g,W,H,r,1500,.08);});
+TEX.paver = makeTex(256,256,(g,W,H)=>{const r=rng(4);g.fillStyle='#77756f';g.fillRect(0,0,W,H);
+  for(let row=0;row<4;row++){const off=row%2?64:0;for(let x=-128+off;x<W;x+=128){const v=Math.floor(168+r()*24);g.fillStyle=`rgb(${v},${v-2},${v-8})`;g.fillRect(x+3,row*64+3,122,58);}}
+  speckle(g,W,H,r,2500,.12);});
+TEX.grass = makeTex(256,256,(g,W,H)=>{const r=rng(2);g.fillStyle='#7f9c58';g.fillRect(0,0,W,H);
+  for(let i=0;i<6000;i++){const v=r();g.fillStyle=v<.5?`rgba(60,90,40,${.25*r()})`:`rgba(170,195,110,${.22*r()})`;g.fillRect(r()*W,r()*H,1+r()*2,2+r()*3);}});
+TEX.asphalt = makeTex(256,256,(g,W,H)=>{const r=rng(6);g.fillStyle='#55585b';g.fillRect(0,0,W,H);speckle(g,W,H,r,9000,.25);});
+TEX.walk = makeTex(256,256,(g,W,H)=>{const r=rng(8);g.fillStyle='#8f8d87';g.fillRect(0,0,W,H);
+  for(let x=0;x<W;x+=128)for(let y=0;y<H;y+=128){const v=Math.floor(176+r()*16);g.fillStyle=`rgb(${v},${v-1},${v-5})`;g.fillRect(x+2,y+2,124,124);}
+  speckle(g,W,H,r,3000,.1);});
+
+// domborzat (normal map) a rajzolt mintákból: világos = kiemelkedő, sötét fuga = mélyedés
+function normalOf(tex,strength){
+  let src=tex.image;if(!src.getContext){const cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);src=cv;}
+  const w=src.width,h=src.height,d=src.getContext('2d').getImageData(0,0,w,h).data;
+  const H=new Float32Array(w*h);for(let i=0;i<w*h;i++)H[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),o=g.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const l=H[y*w+(x-1+w)%w],r=H[y*w+(x+1)%w],u=H[((y-1+h)%h)*w+x],b=H[((y+1)%h)*w+x];
+    let nx=-(r-l)*strength,ny=(b-u)*strength,nz=1;const k=1/Math.hypot(nx,ny,nz);
+    const j=(y*w+x)*4;o.data[j]=(nx*k*.5+.5)*255;o.data[j+1]=(ny*k*.5+.5)*255;o.data[j+2]=(nz*k*.5+.5)*255;o.data[j+3]=255;}
+  g.putImageData(o,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;return t;
+}
+for(const [k,st] of [['stone',5],['zsalu',4],['grainV',2.2],['grainH',2.2],['roof',4],['paver',4],['walk',3],['grass',2.5],['asphalt',1.5]])TEX[k+'N']=normalOf(TEX[k],st);
+const TL=new THREE.TextureLoader();
+async function ld(k,path,srgb=true){const t=await TL.loadAsync(path);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANI;TEX[k]=t;return t;}
+await Promise.all([
+  ...Object.keys(STONES).map(k=>ld('modern_'+k,'../tex/modern_'+k+'.jpg')),
+  ld('kmk11','../tex/kmk11.jpg'),ld('kmk11N','../tex/kmk11_n.jpg',false),ld('kmk9','../tex/kmk9.jpg'),ld('kmk9N','../tex/kmk9_n.jpg',false)
+]);
+TEX.modernN=normalOf(TEX.modern_barna,3);
+const repCache = {};
+function rep(kind,rx,ry){const k=`${kind}|${rx.toFixed(2)}|${ry.toFixed(2)}`;if(!repCache[k]){const t=TEX[kind].clone();t.repeat.set(rx,ry);t.needsUpdate=true;repCache[k]=t;}return repCache[k];}
+
+function tm(kind,rx=1,ry=1){const o={map:rep(kind,rx,ry)};if(TEX[kind+'N'])o.normalMap=rep(kind+'N',rx,ry);return o;}
+const _m = new THREE.Matrix4();
+function addBoxes(parent,mat,size,list){
+  if(!list.length)return null;
+  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(size[0],size[1],size[2]),mat,list.length);
+  list.forEach((p,i)=>{_m.makeTranslation(p[0],p[1],p[2]);im.setMatrixAt(i,_m);});
+  im.instanceMatrix.needsUpdate=true;im.castShadow=im.receiveShadow=true;parent.add(im);return im;
+}
+function box(w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.castShadow=m.receiveShadow=true;return m;}
+function std(o){return new THREE.MeshStandardMaterial(o);}
+
+const GLASS = std({color:'#2a3740',metalness:.55,roughness:.08});
+const STEEL = std({color:'#c9cccd',metalness:.9,roughness:.3});
+
+TEX.laser = makeTex(2048,1024,(g,W,H)=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';
+  const L=[[.03,.22,.30,.03],[.12,.10,.63,.97],[.08,.16,.17,.96],[.03,.80,.47,.56],[.41,.63,.97,.21],[.50,.05,.83,.34],[.74,.30,.98,.43],[.88,.04,.92,.29],[.85,.42,.97,.93],[.46,.93,.93,.80],[.35,.95,.53,.90],[.58,.10,.70,.06]];
+  for(const [x0,y0,x1,y1] of L){const ax=x0*W,ay=y0*H,bx=x1*W,by=y1*H,len=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/len,uy=(by-ay)/len,w=H*.0125,t=Math.min(len*.08,70);
+    const nx=-uy*w,ny=ux*w;g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+ux*t+nx,ay+uy*t+ny);g.lineTo(bx-ux*t+nx,by-uy*t+ny);g.lineTo(bx,by);g.lineTo(bx-ux*t-nx,by-uy*t-ny);g.lineTo(ax+ux*t-nx,ay+uy*t-ny);g.closePath();g.fill();}
+},false);
+TEX.laser.wrapS=TEX.laser.wrapT=THREE.ClampToEdgeWrapping;
+/* ---------- Tetőszínek: 3 fix szín, a kerítés színéhez legközelebb eső ---------- */
+const ROOFS=[{name:'Hellbraun',hex:'#9a6b46'},{name:'Dunkelbraun',hex:'#4a3328'},{name:'Antracit',hex:'#3b3f42'}];
+function nearestRoof(hex){const a=new THREE.Color(hex);let best=ROOFS[0],bd=1e9;
+  for(const r of ROOFS){const b=new THREE.Color(r.hex);const d=(a.r-b.r)**2+(a.g-b.g)**2+(a.b-b.b)**2;if(d<bd){bd=d;best=r;}}return best;}
+
+/* ---------- Anyagok egy telekhez (a kerítés színéből) ---------- */
+function makeMats(hex){
+  const c=new THREE.Color(hex);
+  const roofC = new THREE.Color(nearestRoof(hex).hex);
+  const woodC = c.clone().multiplyScalar(1.12);
+  return {
+    c,
+    metal: std({color:c,metalness:.35,roughness:.48}),
+    metalDark: std({color:c.clone().multiplyScalar(.72),metalness:.4,roughness:.5}),
+    frame: std({color:c,metalness:.12,roughness:.42}),
+    woodV: std({color:woodC,...tm('grainV'),roughness:.8}),
+    woodH: std({color:woodC,...tm('grainH'),roughness:.8}),
+    painted: std({color:c,roughness:.88}),
+    roofCap: std({color:roofC.clone().multiplyScalar(.8),roughness:.6,metalness:.2}),
+    roof:(w,l)=>std({color:roofC,...tm('roof',w/1.2,l/2.64),roughness:.66,metalness:.08}),
+    laser:(w,h)=>std({color:c,metalness:.35,roughness:.5,alphaMap:TEX.laser,alphaTest:.5,side:THREE.DoubleSide}),
+  };
+}
+
+/* ---------- Kerítés frontok ---------- */
+function frontGroup(type,w,h,M){
+  const g=new THREE.Group();
+  if(type==='uc'){
+    const n=Math.max(2,Math.round(w/.118)),p=w/n,A=[],B=[];
+    for(let i=0;i<n;i++)(i%2?B:A).push([p*(i+.5),h/2,i%2?-.015:.015]);
+    addBoxes(g,M.metal,[.1,h,.014],A); addBoxes(g,M.metalDark,[.1,h,.014],B);
+    addBoxes(g,M.metalDark,[w,.04,.03],[[w/2,.18,-.045],[w/2,h-.18,-.045]]);
+  }else if(type==='wpcV'){
+    const n=Math.max(1,Math.round(w/.155)),p=w/n,A=[];
+    for(let i=0;i<n;i++)A.push([p*(i+.5),(h-.035)/2,0]);
+    addBoxes(g,M.woodV,[p-.013,h-.035,.024],A);
+    addBoxes(g,M.metal,[w,.04,.03],[[w/2,.22,-.03],[w/2,h-.3,-.03]]);
+    addBoxes(g,M.metal,[w,.035,.05],[[w/2,h-.0175,0]]);
+  }else if(type==='wpcH'){
+    const n=Math.max(1,Math.floor(h/.155)),p=h/n,A=[];
+    for(let i=0;i<n;i++)A.push([w/2,p*(i+.5),0]);
+    addBoxes(g,M.woodH,[w-.05,p-.013,.024],A);
+    addBoxes(g,M.metal,[.025,h,.045],[[.0125,h/2,0],[w-.0125,h/2,0]]);
+  }else if(type==='laser'){
+    const t=.04;
+    addBoxes(g,M.metal,[w,t,t],[[w/2,t/2,0],[w/2,h-t/2,0]]);
+    addBoxes(g,M.metal,[t,h-2*t,t],[[t/2,h/2,0],[w-t/2,h/2,0]]);
+    const pw=w-2*t,ph=h-2*t;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),M.laser(pw,ph));
+    m.position.set(w/2,h/2,0);m.castShadow=m.receiveShadow=true;g.add(m);
+  }
+  return g;
+}
+function gateLeaf(type,w,h,M,handleRight){
+  const g=new THREE.Group(),t=.05;
+  addBoxes(g,M.metal,[w,t,t],[[w/2,t/2,0],[w/2,h-t/2,0]]);
+  addBoxes(g,M.metal,[t,h-2*t,t],[[t/2,h/2,0],[w-t/2,h/2,0]]);
+  const f=frontGroup(type,w-2*t,h-2*t,M);f.position.set(t,t,0);g.add(f);
+  if(handleRight!==undefined){const hx=handleRight?w-.09:.09;const hb=box(.035,.2,.06,STEEL);hb.position.set(hx,1.0,.06);g.add(hb);const lk=box(.08,.16,.07,M.metalDark);lk.position.set(hx,1.0,-.04);g.add(lk);}
+  return g;
+}
+
+/* ---------- Pillérek / lábazat ---------- */
+function pillarSpec(type,M,stone){
+  if(type==='zart') return {w:.08,baseH:0,top:1.7,make(){const g=new THREE.Group();const p=box(.08,1.78,.08,M.metal);p.position.y=.89;g.add(p);const c=box(.09,.012,.09,M.metalDark);c.position.y=1.786;g.add(c);return g;}};
+  if(type==='zsalu'){
+    const capM=std({color:'#3d3f43',roughness:.85});
+    return {w:.4,baseH:.6,baseD:.3,top:1.75,capM,
+      make(){const g=new THREE.Group();const p=box(.4,1.9,.4,std({color:'#fff',...tm('zsalu',.4,1.9),roughness:.95}));p.position.y=.95;g.add(p);const c=box(.48,.07,.48,capM);c.position.y=1.935;g.add(c);return g;},
+      base(L){return std({color:'#fff',...tm('zsalu',L,.6),roughness:.95});}};
+  }
+  const sk='modern_'+(stone||'barna'),mm=(w,h)=>std({color:'#fff',map:rep(sk,w/.8,h/.8),normalMap:rep('modernN',w/.8,h/.8),roughness:.9});
+  return {w:.4,baseH:.6,baseD:.22,top:1.75,capM:M.metal,   // modern kő – fedlapok a kerítés színében
+    make(){const g=new THREE.Group();const p=box(.4,2.0,.4,mm(.4,2.0));p.position.y=1.0;g.add(p);const c=box(.46,.05,.46,M.metal);c.position.y=2.025;g.add(c);return g;},
+    base(L){return mm(L,.6);}};
+}
+
+/* ---------- Határoló kerítések ---------- */
+const trapezCache={};
+function trapezGeo(L,H){
+  const k=L.toFixed(2);if(trapezCache[k])return trapezCache[k];
+  const p=.2,d=.035,t=.004,n=Math.floor(L/p),pts=[];
+  for(let i=0;i<n;i++){const x=i*p;pts.push([x,0],[x+.05,0],[x+.08,d],[x+.17,d]);}
+  pts.push([n*p,0]);
+  const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);
+  for(let i=pts.length-1;i>=0;i--)s.lineTo(pts[i][0],pts[i][1]-t);
+  const geo=new THREE.ExtrudeGeometry(s,{depth:H,bevelEnabled:false});
+  geo.rotateX(-Math.PI/2);geo.translate(0,0,d/2);
+  return trapezCache[k]=geo;
+}
+function boundaryGroup(type,L,M){
+  const g=new THREE.Group(),H=1.8;
+  if(type==='3d'||type==='trapez'){
+    const n=Math.max(1,Math.ceil(L/2.5)),s=L/n,posts=[];
+    for(let k=0;k<=n;k++)posts.push([k*s,(H+.1)/2,-.04]);
+    addBoxes(g,M.metal,[.06,H+.1,.04],posts);
+    if(type==='3d'){
+      const ph=1.73,mat=std({color:M.c,metalness:.4,roughness:.45,alphaMap:rep('mesh',s,ph),alphaTest:.35,side:THREE.DoubleSide});
+      for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.PlaneGeometry(s-.07,ph),mat);m.position.set(k*s+s/2,.05+ph/2,0);m.castShadow=true;m.receiveShadow=true;g.add(m);}
+      addBoxes(g,M.metal,[L,.035,.012],[[L/2,.4,.012],[L/2,1.0,.012],[L/2,1.6,.012]]);
+    }else{
+      addBoxes(g,M.metalDark,[L,.04,.04],[[L/2,.35,-.07],[L/2,1.5,-.07]]);
+      const m=new THREE.Mesh(trapezGeo(L,1.72),std({color:M.c,metalness:.35,roughness:.45,side:THREE.DoubleSide}));
+      m.position.y=.06;m.castShadow=m.receiveShadow=true;g.add(m);
+    }
+  }else{
+    const n=Math.max(1,Math.round(L/2)),s=L/n,posts=[],panels=[];
+    for(let k=0;k<=n;k++)posts.push([k*s,(H+.12)/2,0]);
+    for(let k=0;k<n;k++)for(let j=0;j<4;j++)panels.push([k*s+s/2,.02+.45*j+.22,0]);
+    const pat=type==='kmk11'||type==='kmk9';
+    const postM=pat?std({color:'#bdbdba',roughness:.95}):M.painted;
+    const panM=pat?std({color:'#fff',map:TEX[type],normalMap:TEX[type+'N'],normalScale:new THREE.Vector2(1.4,1.4),roughness:.95}):M.painted;
+    addBoxes(g,postM,[.14,H+.12,.14],posts);
+    addBoxes(g,panM,[s-.15,.44,.05],panels);
+  }
+  return g;
+}
+
+/* ---------- Ház ---------- */
+const HOUSES=[
+  {type:'gable',w:11,d:9,H:3.1,rh:2.3,oh:.55,wall:'#efede7',chim:true,win:[[-3.7,1.6,1.6,1.4],[-1.2,1.6,1.2,1.4],[3.6,1.6,1.8,1.4]],door:1.2},
+  {type:'flat',w:12,d:9.5,H:3.6,wall:'#ece7de',win:[[-3.8,1.55,2.6,1.6],[-0.6,1.75,1.2,1.0],[3.9,1.35,2.2,2.1]],door:1.2,canopy:true},
+  {type:'gable',w:10.5,d:8.6,H:3.1,rh:3.0,oh:.5,wall:'#f0eee9',chim:true,win:[[-3.4,1.6,1.4,1.4],[-1.1,1.6,1.0,1.4],[3.3,1.6,1.6,1.4]],door:1.2},
+  {type:'flat',w:12,d:9.5,H:6.1,wall:'#e9e9e6',win:[[-3.6,1.35,2.8,2.1],[3.7,1.35,2.2,2.1],[-3.6,4.4,2.8,1.4],[0.9,4.4,1.4,1.4],[3.7,4.4,2.2,1.4]],door:1.2,canopy:true},
+  {type:'gable',w:11.5,d:9,H:3.1,rh:2.0,oh:.55,wall:'#eeebe4',chim:false,win:[[-3.9,1.6,1.8,1.4],[-1.3,1.6,1.2,1.4],[3.8,1.6,1.8,1.4]],door:1.2}
+];
+function windowGroup(w,h,M){
+  const g=new THREE.Group(),t=.07;
+  addBoxes(g,M.frame,[w,t,.1],[[0,h/2-t/2,.04],[0,-h/2+t/2,.04]]);
+  addBoxes(g,M.frame,[t,h-2*t,.1],[[-w/2+t/2,0,.04],[w/2-t/2,0,.04]]);
+  if(w>1.3)addBoxes(g,M.frame,[.06,h-2*t,.08],[[0,0,.04]]);
+  const gl=box(w-.1,h-.1,.02,GLASS);gl.position.z=.012;gl.castShadow=false;g.add(gl);
+  const sill=box(w+.12,.035,.17,M.metal);sill.position.set(0,-h/2-.02,.08);g.add(sill);
+  return g;
+}
+function doorGroup(w,h,M){
+  const g=new THREE.Group(),t=.07;
+  addBoxes(g,M.frame,[w,t,.1],[[0,h-t/2,.04]]);
+  addBoxes(g,M.frame,[t,h,.1],[[-w/2+t/2,h/2,.04],[w/2-t/2,h/2,.04]]);
+  const leaf=box(w-2*t,h-t,.05,M.frame);leaf.position.set(0,(h-t)/2,.03);g.add(leaf);
+  const gs=box(.16,h-.7,.012,GLASS);gs.position.set(-w/2+.3,(h-t)/2,.058);g.add(gs);
+  const hd=box(.03,.8,.03,STEEL);hd.position.set(w/2-.2,1.05,.09);g.add(hd);
+  return g;
+}
+function houseGroup(st,M){
+  const g=new THREE.Group(),wall=std({color:st.wall,roughness:.93});
+  const {w,d,H}=st,bx=-.5,bz=-11-d/2,front=bz+d/2;
+  const body=box(w,H,d,wall);body.position.set(bx,H/2,bz);g.add(body);
+  const pl=box(w+.04,.42,d+.04,std({color:'#8a8986',roughness:.95}));pl.position.set(bx,.21,bz);g.add(pl);
+  if(st.type==='gable'){
+    const {rh,oh}=st,a=Math.atan(rh/(d/2)),run=d/2+oh,len=run/Math.cos(a),tc=run/2,th=.14,rm=M.roof(w+2*oh,len);
+    for(const s of [1,-1]){
+      const yc=H+rh-tc*Math.tan(a)+(th/2)/Math.cos(a);
+      const slab=box(w+2*oh,th,len,rm);slab.rotation.x=s*a;slab.position.set(bx,yc,bz+s*tc);g.add(slab);
+      for(const e of [-1,1]){const f=box(.05,.24,len+.02,M.metal);f.rotation.x=s*a;f.position.set(bx+e*(w/2+oh+.02),yc-.03,bz+s*tc);g.add(f);}
+      const gu=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,w+2*oh,14),M.metal);gu.rotation.z=Math.PI/2;gu.position.set(bx,H-oh*Math.tan(a)-.04,bz+s*(run+.03));gu.castShadow=true;g.add(gu);
+      for(const e of [-1,1]){const ds=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,H-oh*Math.tan(a),10),M.metal);ds.position.set(bx+e*(w/2+oh-.25),(H-oh*Math.tan(a))/2,bz+s*(run+.03));ds.castShadow=true;g.add(ds);}
+    }
+    const rc=box(w+2*oh+.04,.12,.32,M.roofCap);rc.position.set(bx,H+rh+th/Math.cos(a)-.02,bz);g.add(rc);
+    const sh=new THREE.Shape();sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(0,rh);sh.closePath();
+    const gg=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});gg.rotateY(Math.PI/2);gg.translate(-w/2,0,0);
+    const gw=new THREE.Mesh(gg,wall);gw.position.set(bx,H,bz);gw.castShadow=gw.receiveShadow=true;g.add(gw);
+    if(st.chim){const ch=box(.6,1.9,.6,wall);ch.position.set(bx+w/4,H+rh*.55+.4,bz-d/5);g.add(ch);const cc=box(.72,.06,.72,M.metal);cc.position.set(bx+w/4,H+rh*.55+1.38,bz-d/5);g.add(cc);}
+  }else{
+    const cp=box(w+.12,.07,d+.12,M.metal);cp.position.set(bx,H+.035,bz);g.add(cp);
+    const band=box(w+.02,.25,d+.02,M.metal);band.position.set(bx,H-.15,bz);g.add(band);
+    if(st.canopy){const cn=box(2.6,.16,1.5,M.metal);cn.position.set(bx+st.door,2.62,front+.75);g.add(cn);}
+    if(H>5){const fl=box(w+.03,.12,d+.03,M.metal);fl.position.set(bx,3.1,bz);g.add(fl);}
+  }
+  st.win.forEach(([x,y,ww,hh])=>{const wn=windowGroup(ww,hh,M);wn.position.set(bx+x,y,front);g.add(wn);});
+  const dr=doorGroup(1.1,2.25,M);dr.position.set(bx+st.door,0,front);g.add(dr);
+  for(const s of [1,-1]){const sw=windowGroup(1.4,1.3,M);sw.rotation.y=s*Math.PI/2;sw.position.set(bx+s*w/2,1.65,bz+1);g.add(sw);
+    if(H>5){const s2=windowGroup(1.4,1.3,M);s2.rotation.y=s*Math.PI/2;s2.position.set(bx+s*w/2,4.4,bz+1);g.add(s2);}}
+  return g;
+}
+
+/* ---------- Telek ---------- */
+const lots=[];
+const leafG=new THREE.IcosahedronGeometry(1,1);
+const bushM=std({color:'#4e6e3a',roughness:.9,flatShading:true});
+function buildLot(i){
+  const cfg=CFG[i],M=makeMats(COLORS[cfg.color].hex),lot=new THREE.Group();
+  const ps=pillarSpec(cfg.pillar,M,cfg.stone),gates=[];
+  P.forEach(x=>{const p=ps.make();p.position.x=x;lot.add(p);});
+  for(let k=0;k<P.length-1;k++){
+    const x0=P[k]+ps.w/2,x1=P[k+1]-ps.w/2,L=x1-x0;
+    if(k===5||k===6){
+      const h=ps.top-.06;
+      if(k===5){const pv=new THREE.Group();pv.position.set(x0+.02,.06,0);pv.add(gateLeaf(cfg.front,L-.04,h,M,true));lot.add(pv);gates.push({pv,dir:1,max:1.55});}
+      else{const lw=(L-.06)/2;
+        const pl=new THREE.Group();pl.position.set(x0+.02,.06,0);pl.add(gateLeaf(cfg.front,lw,h,M,true));
+        const pr=new THREE.Group();pr.position.set(x1-.02,.06,0);const lr=gateLeaf(cfg.front,lw,h,M);lr.position.x=-lw;pr.add(lr);
+        lot.add(pl,pr);gates.push({pv:pl,dir:1,max:1.4},{pv:pr,dir:-1,max:1.4});}
+      continue;
+    }
+    let y0=.06;
+    if(ps.baseH>0){
+      const b=box(L,ps.baseH,ps.baseD,ps.base(L));b.position.set(x0+L/2,ps.baseH/2,0);lot.add(b);
+      const cp=box(L,.04,ps.baseD+.04,ps.capM);cp.position.set(x0+L/2,ps.baseH+.02,0);lot.add(cp);
+      y0=ps.baseH+.06;
+    }
+    const f=frontGroup(cfg.front,L-.02,ps.top-y0,M);f.position.set(x0+.01,y0,0);lot.add(f);
+  }
+  // határolók: két oldal + hátsó
+  const sideL=25.6;
+  for(const sx of [-12,12]){const b=boundaryGroup(cfg.boundary,sideL,M);b.rotation.y=Math.PI/2;b.position.set(sx,0,-.4);lot.add(b);}
+  const bk=boundaryGroup(cfg.boundary,24,M);bk.position.set(-12,0,-26);lot.add(bk);
+  // ház
+  lot.add(houseGroup(HOUSES[i],M));
+  // kontaktárnyékok
+  aoStrip(lot,-12.3,0,12.3,0,.9);aoStrip(lot,-12,0,-12,-26.2,.8);aoStrip(lot,12,0,12,-26.2,.8);aoStrip(lot,-12,-26,12,-26,.8);
+  {const st=HOUSES[i],bx=-.5,bz=-11-st.d/2,hw=st.w/2,hd=st.d/2;aoStrip(lot,bx-hw-.3,bz+hd,bx+hw+.3,bz+hd,1.4);aoStrip(lot,bx-hw-.3,bz-hd,bx+hw+.3,bz-hd,1.4);aoStrip(lot,bx-hw,bz-hd,bx-hw,bz+hd,1.4);aoStrip(lot,bx+hw,bz-hd,bx+hw,bz+hd,1.4);}
+  // burkolatok, növények
+  const dw=new THREE.Mesh(new THREE.PlaneGeometry(4.6,11),std({...tm('paver',4.6,11),roughness:.95}));dw.rotation.x=-Math.PI/2;dw.position.set(3.7,.012,-5.5);dw.receiveShadow=true;lot.add(dw);
+  const pa=new THREE.Mesh(new THREE.PlaneGeometry(1.2,11),std({...tm('paver',1.2,11),roughness:.95}));pa.rotation.x=-Math.PI/2;pa.position.set(.7,.012,-5.5);pa.receiveShadow=true;lot.add(pa);
+  const r=rng(40+i);
+  [[-9,-10.2],[-6.6,-10.4],[-4.5,-10.2],[10.6,-20],[9.6,-22.5],[-10,-3.5]].forEach(([x,z])=>{const b=new THREE.Mesh(leafG,bushM);const s=.5+r()*.35;b.scale.set(s*1.2,s,s*1.2);b.position.set(x,s*.7,z);b.castShadow=true;lot.add(b);});
+  lot.position.x=i*SP;
+  return {group:lot,gates};
+}
+function disposeObj(o){o.traverse(n=>{if(n.geometry&&!Object.values(trapezCache).includes(n.geometry)&&n.geometry!==leafG)n.geometry.dispose();
+  if(n.material&&n.material!==AO_MAT&&n.material!==GLASS&&n.material!==STEEL&&n.material!==bushM)n.material.dispose();});}
+function rebuildLot(i){
+  if(lots[i]){scene.remove(lots[i].group);disposeObj(lots[i].group);}
+  lots[i]=buildLot(i);scene.add(lots[i].group);applyGates();
+}
+
+/* ---------- Égbolt felhőkkel ---------- */
+let SKY;
+(function sky(){
+  const t=makeTex(2048,1024,(g,W,H)=>{const r=rng(31);
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#5f8fc4');gr.addColorStop(.3,'#8fb3d8');gr.addColorStop(.47,'#d3e0ea');gr.addColorStop(.5,'#e4eaee');gr.addColorStop(1,'#e4eaee');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);
+    for(let i=0;i<70;i++){const cx=r()*W,cy=H*(.22+r()*.24),sc=.5+r()*1.2;
+      for(let k=0;k<9;k++){const x=cx+(r()-.5)*170*sc,y=cy+(r()-.5)*26*sc,rad=(30+r()*55)*sc;
+        const rg=g.createRadialGradient(x,y,0,x,y,rad);rg.addColorStop(0,'rgba(255,255,255,.55)');rg.addColorStop(.6,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');
+        g.fillStyle=rg;g.save();g.translate(x,y);g.scale(1.9,1);g.translate(-x,-y);g.beginPath();g.arc(x,y,rad,0,Math.PI*2);g.fill();g.restore();}}});
+  const m=new THREE.Mesh(new THREE.SphereGeometry(420,48,24),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,toneMapped:false,depthWrite:false}));
+  m.renderOrder=-1;scene.add(m);SKY=m;
+})();
+/* lágy kontaktárnyék (sarkok, pillértövek, házfal alja) */
+const AO_TEX=makeTex(16,128,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);});
+const AO_MAT=new THREE.MeshBasicMaterial({color:'#000',alphaMap:AO_TEX,transparent:true,opacity:.38,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+function aoStrip(parent,x0,z0,x1,z1,width){const L=Math.hypot(x1-x0,z1-z0);const m=new THREE.Mesh(new THREE.PlaneGeometry(L,width),AO_MAT);
+  m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(z1-z0,x1-x0);m.position.set((x0+x1)/2,.022,(z0+z1)/2);parent.add(m);}
+
+/* ---------- Utca, környezet ---------- */
+(function street(){
+  const X0=-60,X1=180,LEN=X1-X0,CX=(X0+X1)/2;
+  const gr=new THREE.Mesh(new THREE.PlaneGeometry(700,320),std({...tm('grass',140,64),roughness:1}));gr.rotation.x=-Math.PI/2;gr.position.set(CX,0,-40);gr.receiveShadow=true;scene.add(gr);
+  const rd=new THREE.Mesh(new THREE.PlaneGeometry(LEN+300,7.2),std({...tm('asphalt',(LEN+300)/4,2),roughness:.95}));rd.rotation.x=-Math.PI/2;rd.position.set(CX,.01,6);rd.receiveShadow=true;scene.add(rd);
+  for(const [z,w] of [[1.3,1.9],[10.6,1.9]]){const s=box(LEN+300,.1,w,std({...tm('walk',(LEN+300)/1,w),roughness:.95}));s.position.set(CX,.05,z);s.castShadow=false;scene.add(s);}
+  const curbM=std({color:'#a9a8a3',roughness:.9});
+  for(const z of [2.3,9.6]){const c=box(LEN+300,.15,.15,curbM);c.position.set(CX,.075,z);scene.add(c);}
+  const dash=[];for(let x=X0-140;x<X1+140;x+=4.5)dash.push([x,.015,6]);
+  addBoxes(scene,std({color:'#eceae2',roughness:.8}),[2.2,.01,.12],dash);
+  // fák
+  const trunkM=std({color:'#6a523e',roughness:.95}),leafMs=['#55773e','#4a6b37','#62843f','#3f5f33'].map(c=>std({color:c,roughness:.9,flatShading:true}));
+  const r=rng(77);
+  const tree=(x,z,s=1)=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.17*s,2.4*s,8),trunkM);t.position.set(x,1.2*s,z);t.castShadow=true;scene.add(t);
+    const lm=leafMs[Math.floor(r()*4)];
+    for(let k=0;k<6;k++){const a=k/6*Math.PI*2+r(),rr=k?(.8+r()*.5)*s:0,sc=(k?.95+r()*.45:1.35)*s;
+      const l=new THREE.Mesh(leafG,lm);l.scale.set(sc*1.05,sc*.95,sc*1.05);l.rotation.set(r()*3,r()*3,r()*3);
+      l.position.set(x+Math.cos(a)*rr,2.4*s+1.25*s+(k?(r()-.3)*.9*s:.35*s),z+Math.sin(a)*rr);l.castShadow=true;l.receiveShadow=true;scene.add(l);}};
+  for(let k=-1;k<5;k++){tree(k*SP+15,-4.5,1+r()*.2);tree(k*SP+15,-17,1.1+r()*.3);}
+  for(let x=X0;x<X1;x+=7+r()*5)tree(x,-33-r()*6,1.1+r()*.5);
+  for(let x=X0;x<X1;x+=11+r()*6)tree(x,14+r()*3,1+r()*.4);
+  // szomszéd sövény a túloldalon
+  const hedge=[];for(let x=X0;x<X1;x+=2)hedge.push([x,.55,12.4]);
+  addBoxes(scene,std({color:'#4c6b3a',roughness:.95}),[2,1.1,.8],hedge);
+})();
+
+/* ---------- Kamera nézetek ---------- */
+const V3=THREE.Vector3;
+let cur=0,view='overview',tw=null;
+function viewport(){const w=innerWidth,h=innerHeight,mob=w<=820;
+  return mob?{w,h,ox:0,oy:Math.round(h*.17-85),ew:w,eh:h*.66-180}:{w,h,ox:170,oy:0,ew:w-360,eh:h-80};}
+function preset(i,v){
+  const vp=viewport(),tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
+  const fit=(wid,hgt)=>Math.max(wid/(2*tv*vp.ew/vp.h),hgt/(2*tv*vp.eh/vp.h));
+  const cx=i*SP;
+  if(v==='close')  return {t:new V3(cx-6,1.0,0),dir:new V3(0,.07,1).normalize(),d:Math.min(9,Math.max(3,fit(4.2,2.3)))};
+  if(v==='gates')  return {t:new V3(cx+3,1.0,-.7),dir:new V3(0,.1,1).normalize(),d:Math.min(22,Math.max(7,fit(8.6,3.2)))};
+  if(v==='bound')  return {t:new V3(cx+12,1.0,-8),dir:new V3(-1,.14,.42).normalize(),d:Math.min(10.5,Math.max(7.5,fit(9,3.6)))}; // belső nézet az udvarról
+  return {t:new V3(cx,1.8,-7),dir:new V3(0,.36,1).normalize(),d:Math.min(42,Math.max(21,fit(28,13)))};
+}
+let curMax=30;
+function goTo(i,v,instant,after){
+  const p=preset(i,v),tt=p.t,tp=p.t.clone().addScaledVector(p.dir,p.d);curMax=p.d+.05;
+  const az=Math.atan2(p.dir.x,p.dir.z);controls.minAzimuthAngle=az-1.1;controls.maxAzimuthAngle=az+1.1;
+  if(instant){controls.maxDistance=curMax;camera.position.copy(tp);controls.target.copy(tt);controls.update();after&&after();return;}
+  controls.maxDistance=Infinity;controls.enabled=false;
+  const dx=Math.abs(tt.x-controls.target.x);
+  tw={fp:camera.position.clone(),ft:controls.target.clone(),tp,tt,t0:performance.now(),dur:900+Math.min(1500,dx*24),lift:Math.min(4,dx*.07),after};
+}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+
+/* ---------- Kapuk ---------- */
+let gateT=0,gateS=0;
+function applyGates(){const e=ease(gateS);lots.forEach(l=>l&&l.gates.forEach(g=>{g.pv.rotation.y=g.dir*g.max*e;}));}
+const gateBtn=document.getElementById('gateBtn');
+function setGates(open){gateT=open?1:0;gateBtn.textContent=open?'Tore schließen':'Tore öffnen';gateBtn.classList.toggle('open',open);}
+gateBtn.onclick=()=>setGates(gateT<.5);
+
+/* ---------- UI ---------- */
+const panel=document.getElementById('panel'),tabs=document.getElementById('tabs');
+tabs.innerHTML=PK.map((p,i)=>`<button data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><b>${p.name.replace('Velnor ','')}</b></button>`).join('');
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>setLot(+b.dataset.i));
+document.querySelectorAll('#views [data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function syncButtons(){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
+  document.querySelectorAll('#views [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));}
+const row=(k,v)=>`<div class="row"><span>${k}</span><b>${v}</b></div>`;
+function chipGroup(label,key,opts){const cfg=CFG[cur];return `<div class="lbl">${label}</div><div class="chips">${Object.entries(opts).map(([k,v])=>`<button class="chip${cfg[key]===k?' on':''}" data-k="${key}" data-v="${k}">${v}</button>`).join('')}</div>`;}
+function renderPanel(){
+  const pk=PK[cur],cfg=CFG[cur],col=COLORS[cfg.color];
+  let h=`<div class="kicker">${cur+1}. Haus · ${cur+1} / 5</div><h2>${pk.name}</h2><p class="desc">${pk.desc}</p>`;
+  if(!pk.variant){h+=`<div class="rows">${row('Pfeiler / Sockel',PILLARS[cfg.pillar])}${row('Füllung',FRONTS[cfg.front])}${row('Seiten- und Rückzaun',BOUNDS[cfg.boundary])}</div>`;
+    if(cur===2)h+=chipGroup('Muster der Betonplatte','boundary',PREMIUM_BOUNDS);}
+  else h+=chipGroup('Pfeiler / Sockel','pillar',PILLARS)+chipGroup('Füllung','front',FRONTS)+chipGroup('Seiten- und Rückzaun','boundary',BOUNDS);
+  if(cfg.pillar==='modern'){if(!cfg.stone)cfg.stone='barna';h+=`<div class="lbl">Steinfarbe <span>${STONES[cfg.stone]}</span></div><div class="sw">${Object.entries(STONES).map(([k,n])=>`<button class="${cfg.stone===k?'on':''}" data-s="${k}" title="${n}" aria-label="${n}" style="background:${STONE_HEX[k]}"></button>`).join('')}</div>`;}
+  h+=`<div class="lbl">Farbe <span>${col.name} · ${col.code}</span></div><div class="sw">${Object.entries(COLORS).map(([k,c])=>`<button class="${cfg.color===k?'on':''}" data-c="${k}" title="${c.name}" aria-label="${c.name}" style="background:${c.hex}"></button>`).join('')}</div>`;
+  h+=`<div class="note">Dach: ${nearestRoof(col.hex).name} (der Zaunfarbe am nächsten). Blechverkleidungen und Fenster folgen der Zaunfarbe.</div>`;
+  h+=`<button class="cta" id="cta">Das möchte ich</button>`;
+  panel.innerHTML=h;
+  panel.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CFG[cur][b.dataset.k]=b.dataset.v;rebuildLot(cur);renderPanel();});
+  panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{CFG[cur].stone=b.dataset.s;rebuildLot(cur);renderPanel();});
+  panel.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{CFG[cur].color=b.dataset.c;rebuildLot(cur);renderPanel();});
+  const cta=document.getElementById('cta');if(cta)cta.onclick=openRequest;
+}
+function setLot(i){if(i<0||i>4)return;cur=i;renderPanel();syncButtons();goTo(cur,view,false,view==='gates'?()=>setGates(true):null);}
+function setView(v){view=v;syncButtons();if(v!=='gates')setGates(false);goTo(cur,view,false,v==='gates'?()=>setTimeout(()=>setGates(true),250):null);}
+addEventListener('keydown',e=>{if(document.getElementById('modal').hidden===false)return;if(e.key==='ArrowRight')setLot(cur+1);if(e.key==='ArrowLeft')setLot(cur-1);});
+
+/* ---------- Ajánlatkérés ---------- */
+const modal=document.getElementById('modal'),card=document.getElementById('card');
+let reqLot=0;
+function summaryText(f){const c=CFG[reqLot];return [PK[reqLot].name+' – Angebotsanfrage','','Csomag: '+PK[reqLot].name,
+  'Pfeiler / Sockel: '+PILLARS[c.pillar],'Front: '+FRONTS[c.front],'Seitenzaun: '+BOUNDS[c.boundary],...(c.pillar==='modern'?['Steinfarbe: '+STONES[c.stone||'barna']]:[]),'Farbe: '+COLORS[c.color].name+' ('+COLORS[c.color].code+')','',
+  'Name: '+f.name,'Telefon: '+(f.phone||'–'),'E-mail: '+(f.email||'–'),'Ort: '+(f.city||'–'),'Zaunlänge: '+(f.len?f.len+' m':'–'),'Anmerkung: '+(f.note||'–')].join('\n');}
+function openRequest(){
+  reqLot=cur;const c=CFG[reqLot];
+  const parts=['Pfeiler / Sockel: '+PILLARS[c.pillar],'Front: '+FRONTS[c.front],'Seitenzaun: '+BOUNDS[c.boundary]];
+  if(c.pillar==='modern')parts.push('Steinfarbe: '+STONES[c.stone||'barna']);
+  parts.push('Farbe: '+COLORS[c.color].name+' ('+COLORS[c.color].code+')');
+  const q=new URLSearchParams({csomag:PK[reqLot].name,konfig:PK[reqLot].name+'\n'+parts.join('\n')});
+  location.href='ajanlatkeres.html?'+q.toString();
+}
+function showSummary(txt){
+  card.innerHTML=`<div class="kicker">${PK[reqLot].name}</div><h3>Zusammenfassung der Angebotsanfrage</h3>
+  <textarea id="out" readonly></textarea>
+  <div class="note">Demo: Der Versand wird beim Livegang mit dem Anfrageformular und dem CRM verbunden. Bis dahin können Sie die Zusammenfassung kopieren.</div>
+  <div class="acts"><button class="ghost" id="cl">Schließen</button><button class="cta" id="cp">Zusammenfassung kopieren</button></div>`;
+  const out=document.getElementById('out');out.value=txt;
+  document.getElementById('cl').onclick=closeModal;
+  document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='Kopiert ✓';}catch(_){out.focus();out.select();e.target.textContent='Markieren und kopieren (Strg+C)';}};
+}
+function closeModal(){modal.hidden=true;}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+
+/* ---------- Indítás, ciklus ---------- */
+function resize(){
+  const vp=viewport();renderer.setSize(vp.w,vp.h,false);camera.aspect=vp.w/vp.h;
+  camera.setViewOffset(vp.w,vp.h,vp.ox,vp.oy,vp.w,vp.h);camera.updateProjectionMatrix();
+  if(!tw){const p=preset(cur,view);curMax=p.d+.05;controls.maxDistance=Math.max(curMax,camera.position.distanceTo(controls.target));controls.update();controls.maxDistance=curMax;}
+}
+for(let i=0;i<5;i++)rebuildLot(i);
+resize();addEventListener('resize',resize);
+// a package link (?csomag=Velnor Exclusive, or just Exclusive) opens the showroom on that house
+{const q=(new URLSearchParams(location.search).get('csomag')||'').trim().toLowerCase();
+ const i=q?PK.findIndex(p=>p.name.toLowerCase()===q||p.name.toLowerCase()==='velnor '+q):-1; if(i>=0)cur=i;}
+renderPanel();syncButtons();goTo(cur,'overview',true);
+
+const clock=new THREE.Clock();let first=true,perfN=0,perfAcc=0,warm=40,perfDone=false;
+function loop(){
+  const dt=Math.min(.05,clock.getDelta());
+  if(tw){const k=Math.min(1,(performance.now()-tw.t0)/tw.dur),e=ease(k);
+    camera.position.lerpVectors(tw.fp,tw.tp,e);camera.position.y+=Math.sin(Math.PI*k)*tw.lift;
+    controls.target.lerpVectors(tw.ft,tw.tt,e);camera.lookAt(controls.target);
+    if(k>=1){const a=tw.after;tw=null;controls.enabled=true;controls.maxDistance=curMax;controls.update();a&&a();}}
+  else controls.update();
+  if(gateS!==gateT){gateS+=Math.sign(gateT-gateS)*dt*.55;if(Math.abs(gateT-gateS)<.01)gateS=gateT;applyGates();}
+  SKY.position.copy(camera.position);
+  // minőség: ha a gép lassú, magától visszavesz a felbontásból és az árnyékból
+  if(!perfDone&&!tw){if(warm>0)warm--;else{perfAcc+=dt;perfN++;if(perfN>=90){const fps=perfN/perfAcc;perfN=0;perfAcc=0;
+      if(fps<40&&quality>0){quality--;warm=30;renderer.setPixelRatio(PR[quality]);if(quality===0){sun.shadow.mapSize.set(2048,2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}}
+      else perfDone=true;}}}
+  const t=controls.target;sun.position.set(t.x+(view==='bound'?-16:16),30,t.z+20);sun.target.position.set(t.x,0,t.z);
+  renderer.render(scene,camera);
+  if(first){first=false;const l=document.getElementById('loading');l.style.opacity=0;setTimeout(()=>l.remove(),700);}
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

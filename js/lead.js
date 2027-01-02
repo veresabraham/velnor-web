@@ -1,3 +1,5 @@
+/* a CRM-be mindig magyar jegyzet megy; idegen nyelvű oldalról jelezzük az ügyfél nyelvét */
+const LANGNOTE = (document.documentElement.lang || 'hu') === 'hu' ? '' : ' – az ügyfél ' + ({ en: 'angol', de: 'német' }[document.documentElement.lang] || document.documentElement.lang.toUpperCase()) + ' nyelvű oldalon kért ajánlatot';
 /* Velnor weboldal – ajánlatkérés és visszahívás → egyenesen a Velnor CRM-be (crm-web függvény).
    A kérés a CRM „Beérkezett megkeresések” közé kerül, „Weboldal” jelöléssel. E-mail nem megy ki. */
 (() => {
@@ -71,7 +73,7 @@
       projekt: { telepitesi_cim: { telepules: val(qf, 'telepules') } }, adatkezeles: true
     };
     p.targy = 'Weboldal – visszahívás kérése – ' + p.ugyfel.nev;
-    p.szoveg = textBody(['Visszahívást kér a weboldalról.', '', 'Név: ' + p.ugyfel.nev, 'Telefon: ' + p.ugyfel.telefon, 'Telepítési cím: ' + p.projekt.telepitesi_cim.telepules, '', 'Forrás: Velnor weboldal (gyors visszahívás)']);
+    p.szoveg = textBody(['Visszahívást kér a weboldalról.', '', 'Név: ' + p.ugyfel.nev, 'Telefon: ' + p.ugyfel.telefon, 'Telepítési cím: ' + p.projekt.telepitesi_cim.telepules, '', 'Forrás: Velnor weboldal (gyors visszahívás)' + LANGNOTE]);
     const btn = qf.querySelector('[type=submit]'); btn.disabled = true;
     try { const how = await send(p); qf.hidden = true; showDone(document.getElementById('quickDone'), p, how); }
     catch (x) { err.textContent = (x && x.user ? x.message + ' ' : 'Most nem sikerült elküldeni. ') + 'Hívj minket: ' + (V.phone || ''); err.hidden = false; btn.disabled = false; }
@@ -87,14 +89,14 @@
   let at = 0;
   const skip = new Set();
   const act = () => steps.filter((s) => !skip.has(s));
-  const stepBy = (t) => steps.find((s) => s.dataset.title === t);
+  const stepBy = (t) => steps.find((s) => s.dataset.key === t);   // nyelvfüggetlen lépésazonosító
 
   // prefill from the link (package card, showroom, gate page)
   // what the visitor already chose (package card, showroom, gate page) is not asked again
-  const pre = qs.get('csomag'); if (pre) { const r = wz.querySelector('input[name=csomag][value="' + CSS.escape(pre) + '"]'); if (r) { r.checked = true; skip.add(stepBy('Stílus')); } }
-  const tip = qs.get('igeny'); if (tip) { const r = wz.querySelector('input[name=igeny][value="' + CSS.escape(tip) + '"]'); if (r) { r.checked = true; skip.add(stepBy('Igény')); } }
+  const pre = qs.get('csomag'); if (pre) { const r = wz.querySelector('input[name=csomag][value="' + CSS.escape(pre) + '"]'); if (r) { r.checked = true; skip.add(stepBy('stilus')); } }
+  const tip = qs.get('igeny'); if (tip) { const r = wz.querySelector('input[name=igeny][value="' + CSS.escape(tip) + '"]'); if (r) { r.checked = true; skip.add(stepBy('igeny')); } }
   const kapu = qs.get('kapu'); if (kapu) kapu.split(',').forEach((k) => { const r = wz.querySelector('input[name=kapu][value="' + CSS.escape(k) + '"]'); if (r) r.checked = true; });
-  const front = qs.get('front'); if (front && wz.elements.elem) { wz.elements.elem.value = front; skip.add(stepBy('Stílus')); }
+  const front = qs.get('front'); if (front && wz.elements.elem) { wz.elements.elem.value = front; skip.add(stepBy('stilus')); }
   const konf = qs.get('konfig');
   if (konf) { const box = document.getElementById('konfig'); box.hidden = false; box.querySelector('p').textContent = konf; wz.elements.konfig.value = konf; }
 
@@ -116,6 +118,10 @@
 
   const radio = (n) => { const r = wz.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; };
   const checks = (n) => [...wz.querySelectorAll('input[name=' + n + ']:checked')].map((r) => r.value);
+  // a látogatónak a választás felirata jelenik meg (a saját nyelvén); a CRM-be az érték megy (magyarul)
+  const labelOf = (r) => { const l = r.closest('label'); const t = l && (l.querySelector('.t') || l.querySelector('span')); return t ? t.textContent.trim() : r.value; };
+  const radioL = (n) => { const r = wz.querySelector('input[name=' + n + ']:checked'); return r ? labelOf(r) : ''; };
+  const checksL = (n) => [...wz.querySelectorAll('input[name=' + n + ']:checked')].map(labelOf);
 
   // the picture: the house with an empty plot first, then the fence the visitor is asking for
   const BYPKG = { 'Velnor Classic': 'v-classic', 'Velnor Plus': 'v-plus', 'Velnor Prémium': 'v-premium', 'Velnor Exclusive': 'v-exclusive' };
@@ -135,12 +141,13 @@
     front.onload = () => { box.classList.toggle('flip'); front.onload = null; };
     front.src = 'img/' + name + '.jpg'; shown = name;
   }
+  function frontL() { const v = val(wz, 'elem'); const b = fps.find((x) => x.dataset.front === v); return b ? b.textContent.trim() : v; }
   function summary() {
     const s = document.getElementById('wsum'); if (!s) return;
     const rows = [
-      ['Igény', radio('igeny')], ['Csomag', radio('csomag')], ['Front', val(wz, 'elem')], ['Hossz', val(wz, 'hossz') ? val(wz, 'hossz') + ' fm' : ''],
-      ['Magasság', radio('magassag')], ['Kapu', checks('kapu').join(', ')], ['Bontás', radio('bontas')],
-      ['Helyszín', [val(wz, 'irsz'), val(wz, 'telepules')].filter(Boolean).join(' ')], ['Mikorra', radio('mikor')]
+      ['Igény', radioL('igeny')], ['Csomag', radioL('csomag')], ['Front', frontL()], ['Hossz', val(wz, 'hossz') ? val(wz, 'hossz') + ' m' : ''],
+      ['Magasság', radioL('magassag')], ['Kapu', checksL('kapu').join(', ')], ['Bontás', radioL('bontas')],
+      ['Helyszín', [val(wz, 'irsz'), val(wz, 'telepules')].filter(Boolean).join(' ')], ['Mikorra', radioL('mikor')]
     ];
     const dl = s.querySelector('dl'); dl.innerHTML = '';
     rows.forEach(([k, v]) => { const d = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v || '–'; if (!v) dd.className = 'none'; d.append(dt, dd); dl.append(d); });
@@ -178,11 +185,11 @@
   function preNote() {
     const box = document.getElementById('preNote'); if (!box) return;
     const parts = [];
-    if (skip.has(stepBy('Igény'))) parts.push(['Igény', radio('igeny'), 'Igény']);
-    if (skip.has(stepBy('Stílus'))) parts.push(val(wz, 'elem') ? ['Front', val(wz, 'elem'), 'Stílus'] : ['Csomag', radio('csomag'), 'Stílus']);
+    if (skip.has(stepBy('igeny'))) parts.push(['Igény', radioL('igeny'), 'igeny']);
+    if (skip.has(stepBy('stilus'))) parts.push(val(wz, 'elem') ? ['Front', val(wz, 'elem'), 'stilus'] : ['Csomag', radioL('csomag'), 'stilus']);
     box.innerHTML = ''; box.hidden = !parts.length;
     parts.forEach(([k, v, t]) => {
-      const d = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = k + ': '; const b = document.createElement('b'); b.textContent = v;
+      const d = document.createElement('div'); const sp = document.createElement('span'); sp.textContent = k + ': '; const b = document.createElement('b'); b.textContent = k === 'Front' ? frontL() : v;
       const c = document.createElement('button'); c.type = 'button'; c.className = 'link'; c.textContent = 'Módosítás';
       c.addEventListener('click', () => { skip.delete(stepBy(t)); go(act().indexOf(stepBy(t))); });
       d.append(sp, b, c); box.append(d);
@@ -223,7 +230,7 @@
       'Kapu: ' + (p.projekt.kapu.length ? p.projekt.kapu.join(', ') : 'nem kér'), 'Régi kerítés bontása: ' + (p.projekt.bontas || '–'),
       'Mikorra: ' + (p.projekt.mikorra || '–'), '',
       'Megjegyzés: ' + (p.megjegyzes || '–'), files && files.length ? 'Fotók: ' + files.length + ' db' : null, '',
-      'Forrás: Velnor weboldal (ajánlatkérő)'
+      'Forrás: Velnor weboldal (ajánlatkérő)' + LANGNOTE
     ]);
     submit.disabled = true; submit.textContent = 'Küldés…';
     try {

@@ -12,6 +12,7 @@
 <meta property="og:description" content="Kérj ajánlatot Velnor kerítésre vagy kapura pár kérdésben.">
 <meta property="og:image" content="img/h8.jpg">
 <link rel="icon" href="img/favicon.png">
+<link rel="alternate" hreflang="hu" href="https://velnor.hu/ajanlatkeres.html"><link rel="alternate" hreflang="en" href="https://velnor.hu/en/ajanlatkeres.html"><link rel="alternate" hreflang="de" href="https://velnor.hu/de/ajanlatkeres.html"><link rel="alternate" hreflang="x-default" href="https://velnor.hu/ajanlatkeres.html">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=1">
 <link rel="stylesheet" href="css/site.css?v=9">
@@ -23,6 +24,10 @@
     <a class="logo" href="index.html" aria-label="Velnor – kezdőlap"><img src="img/logo-light.png" alt="Velnor" width="155" height="36"></a>
     <nav class="menu" aria-label="Fő menü"><a href="keritesek.html">Kerítések</a><a href="kapuk.html">Kapuk</a><a href="referenciak.html">Referenciák</a><a href="showroom.html">3D bemutatóterem</a><a href="telek.html">Kameranézet</a><a href="kapcsolat.html">Kapcsolat</a></nav>
     <div class="top-cta">
+      <div class="lang" data-lang>
+        <button class="langbtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Nyelv: magyar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lc">HU</span></button>
+        <div class="langpop" hidden><input class="langq" type="search" placeholder="Nyelv keresése…" aria-label="Nyelv keresése" autocomplete="off"><ul class="langlist" role="listbox" aria-label="Nyelvek"></ul></div>
+      </div>
       <a class="btn solid" href="ajanlatkeres.html">Ajánlatot kérek</a>
       <button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><b class="bl">Menü</b><i><span></span><span></span><span></span></i></button>
     </div>
@@ -47,11 +52,11 @@
       <div class="wtop"><div class="wno"><b>01 / 05</b><span></span></div><div class="wprog"><i></i></div></div>
       <form id="wizard" class="card" novalidate>
         <div id="preNote" hidden></div>
-        <fieldset class="wstep" data-title="Igény" data-need="igeny" data-auto>
+        <fieldset class="wstep" data-key="igeny" data-title="Igény" data-need="igeny" data-auto>
           <legend class="sr">Miben segíthetünk?</legend><h2>Miben segíthetünk?</h2>
           <div class="ocs"><label class="oc"><input type="radio" name="igeny" value="Új kerítés"><span class="t">Új kerítés</span><span class=s>Kapu nélkül vagy meglévő kapuval</span></label><label class="oc"><input type="radio" name="igeny" value="Kerítés és kapu"><span class="t">Kerítés és kapu</span><span class=s>A teljes utcafront egyben</span></label><label class="oc"><input type="radio" name="igeny" value="Csak kapu"><span class="t">Csak kapu</span><span class=s>Tolókapu, nyílókapu vagy kiskapu</span></label><label class="oc"><input type="radio" name="igeny" value="Kitöltés meglévő kerítésbe"><span class="t">Csak kitöltés</span><span class=s>Áll a pillér és a lábazat, csak a betét hiányzik (lézervágott, WPC, trapéz…)</span></label><label class="oc"><input type="radio" name="igeny" value="Felújítás, javítás"><span class="t">Felújítás, javítás</span><span class=s>Meglévő kerítés rendbetétele</span></label></div>
         </fieldset>
-        <fieldset class="wstep" data-title="Stílus" data-auto hidden>
+        <fieldset class="wstep" data-key="stilus" data-title="Stílus" data-auto hidden>
           <legend class="sr">Milyen kerítést szeretnél?</legend><h2>Milyen kerítést szeretnél?</h2>
           <p class="muted" style="margin:-6px 0 18px">A csomagok csak ajánlások. Egyedi elképzelést is szívesen megvalósítunk.</p>
           <div class="ocs pics"><label class="oc pic"><input type="radio" name="csomag" value="Velnor Classic"><img src="img/v-classic-valodi.jpg" alt="" loading="lazy"><span class="t">Classic</span><span class=s>Fém kerítésléc</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Plus"><img src="img/v-plus.jpg" alt="" loading="lazy"><span class="t">Plus</span><span class=s>Függőleges WPC + trapézlemez</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Prémium"><img src="img/v-premium.jpg" alt="" loading="lazy"><span class="t">Prémium</span><span class=s>Színezett zsalukő + vízszintes WPC</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Exclusive"><img src="img/v-exclusive.jpg" alt="" loading="lazy"><span class="t">Exclusive</span><span class=s>Modern kő + lézervágott</span></label><label class="oc pic"><input type="radio" name="csomag" value="Velnor Variant"><span class="ph" aria-hidden="true"></span><span class="t">Variant</span><span class=s>Összerakod a 3D bemutatóteremben</span></label><label class="oc pic"><input type="radio" name="csomag" value="Egyedi elképzelés"><span class="ph" aria-hidden="true"></span><span class="t">Egyedi elképzelés</span><span class=s>Leírással, képpel</span></label><label class="oc pic"><input type="radio" name="csomag" value="Még nem tudom"><span class="ph" aria-hidden="true"></span><span class="t">Még nem tudom</span><span class=s>Segítünk választani</span></label></div>
@@ -63,7 +68,7 @@
             <label class="fld" style="margin-top:12px">Kép az elképzelésről <span class="opt">(nem kötelező, pl. Instagramról mentett kép; legfeljebb 4)</span><input name="minta" type="file" accept="image/*" multiple></label></div>
           <input type="hidden" name="elem">
         </fieldset>
-        <fieldset class="wstep" data-title="Méretek" hidden>
+        <fieldset class="wstep" data-key="meretek" data-title="Méretek" hidden>
           <legend class="sr">Méretek</legend><h2>Nagyjából mekkora?</h2>
           <div class="fgrid">
             <div class="fld"><span>Kerítés hossza <span class="opt">(folyóméter, ha tudod)</span></span>
@@ -73,7 +78,7 @@
             <div class="fld"><span>Van régi kerítés, amit el kell bontani?</span><div class="seg"><label><input type="radio" name="bontas" value="Igen"><span>Igen</span></label><label><input type="radio" name="bontas" value="Nem"><span>Nem</span></label><label><input type="radio" name="bontas" value="Nem tudom"><span>Nem tudom</span></label></div></div>
           </div>
         </fieldset>
-        <fieldset class="wstep" data-title="Helyszín" data-need="hely" hidden>
+        <fieldset class="wstep" data-key="helyszin" data-title="Helyszín" data-need="hely" hidden>
           <legend class="sr">Hol lesz a kerítés?</legend><h2>Hol lesz a kerítés?</h2>
           <div class="fgrid">
             <div class="f2"><label class="fld">Irányítószám<input name="irsz" inputmode="numeric" maxlength="4" autocomplete="postal-code"></label><label class="fld">Település<input name="telepules" autocomplete="address-level2" required></label></div>
@@ -81,7 +86,7 @@
             <div class="fld"><span>Mikorra szeretnéd?</span><div class="seg"><label><input type="radio" name="mikor" value="Minél előbb"><span>Minél előbb</span></label><label><input type="radio" name="mikor" value="1–3 hónapon belül"><span>1–3 hónapon belül</span></label><label><input type="radio" name="mikor" value="3–6 hónapon belül"><span>3–6 hónapon belül</span></label><label><input type="radio" name="mikor" value="Csak tájékozódom"><span>Csak tájékozódom</span></label></div></div>
           </div>
         </fieldset>
-        <fieldset class="wstep" data-title="Elérhetőség" data-need="kapcsolat" hidden>
+        <fieldset class="wstep" data-key="elerhetoseg" data-title="Elérhetőség" data-need="kapcsolat" hidden>
           <legend class="sr">Kinek küldhetjük az ajánlatot?</legend><h2>Kinek küldhetjük az ajánlatot?</h2>
           <div class="fgrid">
             <div class="f2"><label class="fld">Név<input name="nev" autocomplete="name" required></label><label class="fld">Telefonszám<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" required></label></div>

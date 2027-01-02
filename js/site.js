@@ -243,3 +243,38 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
   v.addEventListener('ended', close);
 })();
+
+/* nyelvválasztó: az elkészült nyelvek; az angol és a német legfelül, a lista kereshető */
+(() => {
+  const box = document.querySelector('[data-lang]');
+  if (!box) return;
+  const LANGS = [
+    { c: 'en', n: 'English', h: 'angol english anglais englisch' },
+    { c: 'de', n: 'Deutsch', h: 'német german deutsch allemand' },
+    { c: 'hu', n: 'Magyar', h: 'magyar hungarian ungarisch' },
+    // további európai nyelvek ide kerülnek, ahogy elkészülnek (pl. { c: 'sk', n: 'Slovenčina', h: 'szlovák slovak' })
+  ];
+  const cur = document.documentElement.lang || 'hu';
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const url = (c) => (cur === 'hu' ? '' : '../') + (c === 'hu' ? '' : c + '/') + file + location.search + location.hash;
+  const btn = box.querySelector('.langbtn'), pop = box.querySelector('.langpop'), q = box.querySelector('.langq'), ul = box.querySelector('.langlist');
+  box.querySelector('.lc').textContent = cur.toUpperCase();
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    ul.innerHTML = '';
+    LANGS.filter((l) => !s || (l.n + ' ' + l.c + ' ' + l.h).toLowerCase().includes(s)).forEach((l) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = url(l.c); a.lang = l.c; a.setAttribute('role', 'option'); a.setAttribute('hreflang', l.c);
+      if (l.c === cur) a.setAttribute('aria-selected', 'true');
+      a.innerHTML = `<span>${l.n}</span><b>${l.c.toUpperCase()}</b>`;
+      li.appendChild(a); ul.appendChild(li);
+    });
+  };
+  const open = (v) => { pop.hidden = !v; btn.setAttribute('aria-expanded', String(v)); if (v) { q.value = ''; draw(); if (matchMedia('(hover:hover)').matches) q.focus(); } };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); open(pop.hidden); });
+  q.addEventListener('input', draw);
+  pop.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', () => open(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
+})();
