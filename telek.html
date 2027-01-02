@@ -14,7 +14,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Ugrás a tartalomra</a>
@@ -52,6 +52,12 @@
     <label class="fld" id="szinfld"><span>Kő színe</span><select name="szin">
       <option value="barna">Beige-barna</option><option value="mokka">Mokka</option><option value="beige">Beige</option><option value="agyagszurke">Agyagszürke</option><option value="jegszurke">Jégszürke</option><option value="tortfeher">Törtfehér</option></select></label>
     <label class="archk"><input type="checkbox" name="labazat" checked> <span>Lábazattal</span></label>
+    <fieldset class="argates"><legend>Kapuk a szakasz elején</legend>
+      <label class="archk"><input type="checkbox" name="kiskapu"> <span>Kiskapu</span></label>
+      <label class="fld" id="kiskapuWfld" hidden><span>Kiskapu szélessége (méter)</span><input name="kiskapuW" type="number" inputmode="decimal" min="0.8" max="1.5" step="0.1" value="1"></label>
+      <label class="fld"><span>Nagykapu</span><select name="nagykapu"><option value="nincs">Nincs</option><option value="nyilo">Kétszárnyú nyílókapu</option><option value="tolo">Tolókapu</option></select></label>
+      <label class="fld" id="nagykapuWfld" hidden><span>Nagykapu szélessége (méter)</span><input name="nagykapuW" type="number" inputmode="decimal" min="2.5" max="6" step="0.1" value="3.5"></label>
+    </fieldset>
     <p class="arinfo" id="arinfo" aria-live="polite"></p>
     <button class="btn lux" type="button" id="arstart"><span>Nézd meg a saját telkeden</span><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></button>
     <p class="arnote" id="arnote" hidden>Ezen az eszközön nem indul a kamerás nézet. Nyisd meg ezt az oldalt a telefonodon (Android: Chrome, iPhone: Safari).</p>
@@ -61,14 +67,16 @@
     <model-viewer id="arv" camera-controls touch-action="pan-y" min-camera-orbit="auto 20deg 2m" max-camera-orbit="auto 88deg auto" interaction-prompt="none" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
       shadow-intensity="1" exposure="1.05" environment-image="neutral" alt="A kiválasztott kerítés 3D-ben">
       <button slot="ar-button" class="arfab" type="button">Nézd meg a telkeden</button>
+      <button class="argatefab" id="argate" type="button">Kapuk nyitása</button>
       <div class="arload" slot="poster">A kerítés épül…</div>
     </model-viewer>
-    <p class="muted arhelp">Forgasd az ujjaddal. A kamerás nézetben a telefon a földet keresi: lassan mozgasd, amíg a kerítés megjelenik, majd koppints oda, ahová az elejét szeretnéd. A méret valódi, nem nagyítható.</p>
+    <button class="btn ghostlink" id="gatebtn" type="button" hidden>Kapuk nyitása</button>
+    <p class="muted arhelp">Forgasd az ujjaddal. A kamerás nézet előtt állj fel, tartsd a telefont mellmagasságban, és pár másodpercig lassan pásztázd a földet, ahová a kerítést szánod: így a telefon pontosan megtalálja a talajt, és a kerítés nem lebeg. Utána koppints oda, ahová az elejét szeretnéd. A méret valódi, nem nagyítható. A kapukat Androidon a kamerás nézetben is kinyithatod; iPhone-on előbb itt nyisd ki őket, és úgy tedd a telkedre.</p>
   </div>
 </div></section>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 <script type="module" src="js/vendor/model-viewer.min.js"></script>
-<script type="module" src="js/telek.js?v=9"></script>
+<script type="module" src="js/telek.js?v=11"></script>
 
 </main>
 <footer class="foot">

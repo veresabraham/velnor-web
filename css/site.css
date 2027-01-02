@@ -627,3 +627,7 @@ html.vopen{overflow:hidden}
 .btn.lux:nth-of-type(2)::before, .btn.lux:nth-of-type(2)::after { animation-delay: -2s; }
 @keyframes luxorbit { to { --lux-a: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .btn.lux::before, .btn.lux::after { animation: none; --lux-a: 330deg; } }
+.argates{border:1px solid rgba(242,239,232,.14);border-radius:14px;padding:10px 14px 14px;margin:0;display:grid;gap:10px}
+.argates legend{padding:0 6px;font-size:14px;color:var(--muted,#b9b4ab)}
+.argatefab{position:absolute;left:50%;top:14px;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,239,232,.45);background:rgba(18,18,17,.78);color:#f3efe7;font:600 14px var(--f-body);display:none}
+model-viewer[ar-status="session-started"] .argatefab.on{display:block}
