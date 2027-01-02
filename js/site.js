@@ -92,10 +92,12 @@
       if (local > 0.5) current = i;
       if (im.hasAttribute('data-cut')) { im.style.opacity = local >= 0.5 ? 1 : 0; continue; }
       if (im.hasAttribute('data-zoomto')) {
-        const sc = 1 + 1.05 * smooth(local);
+        const sc = 1 + 1.05 * smooth(local), cut = local >= 0.88;
         s.frames[i - 1].style.transform = 'scale(' + sc.toFixed(4) + ')';
-        im.style.transform = 'scale(' + (sc / 2.05).toFixed(4) + ')';
-        im.style.opacity = local >= 0.72 ? 1 : 0;   // éles váltás, nincs két kép egymáson (homályos átúszás)
+        // a belépés képe sosem kisebb a keretnél, így nem látszik mögötte az előző kép széle
+        im.style.transform = 'scale(' + Math.max(1, sc / 2.05).toFixed(4) + ')';
+        im.style.opacity = cut ? 1 : 0;   // éles váltás, nincs két kép egymáson
+        s.frames[i - 1].style.visibility = cut ? 'hidden' : '';
         continue;
       }
       const t = clamp((local - 0.25) / 0.75);
